@@ -1,0 +1,182 @@
+{
+  "questions": [
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "answers": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Mercury"
+      ],
+      "correct": 1,
+      "category": "Space",
+      "points": 100,
+      "explanation": "Mars looks red because of the iron oxide — rust — on its surface."
+    },
+    {
+      "question": "How many sides does a hexagon have?",
+      "answers": [
+        "Five",
+        "Six",
+        "Seven",
+        "Eight"
+      ],
+      "correct": 1,
+      "category": "Math",
+      "points": 100
+    },
+    {
+      "question": "What is the capital of Japan?",
+      "answers": [
+        "Seoul",
+        "Beijing",
+        "Tokyo",
+        "Bangkok"
+      ],
+      "correct": 2,
+      "category": "Geography",
+      "points": 100
+    },
+    {
+      "question": "Which is the largest ocean on Earth?",
+      "answers": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Pacific Ocean"
+      ],
+      "correct": 3,
+      "category": "Geography",
+      "points": 200,
+      "explanation": "The Pacific covers about a third of Earth's surface."
+    },
+    {
+      "question": "What do bees produce?",
+      "answers": [
+        "Milk",
+        "Honey",
+        "Silk",
+        "Paper"
+      ],
+      "correct": 1,
+      "category": "Nature",
+      "points": 100
+    },
+    {
+      "question": "Which gas do plants absorb from the atmosphere for photosynthesis?",
+      "answers": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Helium"
+      ],
+      "correct": 2,
+      "category": "Nature",
+      "points": 200
+    },
+    {
+      "question": "In which year did the first human land on the Moon?",
+      "answers": [
+        "1959",
+        "1969",
+        "1979",
+        "1989"
+      ],
+      "correct": 1,
+      "category": "History",
+      "points": 200,
+      "explanation": "Apollo 11 landed on 20 July 1969."
+    },
+    {
+      "question": "How many minutes are in three hours?",
+      "answers": [
+        "120",
+        "150",
+        "180",
+        "210"
+      ],
+      "correct": 2,
+      "category": "Math",
+      "points": 100
+    },
+    {
+      "question": "Which animal is the largest land mammal?",
+      "answers": [
+        "African elephant",
+        "Giraffe",
+        "Hippo",
+        "Polar bear"
+      ],
+      "correct": 0,
+      "category": "Nature",
+      "points": 200
+    },
+    {
+      "question": "What is the chemical symbol for gold?",
+      "answers": [
+        "Gd",
+        "Au",
+        "Ag",
+        "Go"
+      ],
+      "correct": 1,
+      "category": "Science",
+      "points": 300,
+      "explanation": "Au comes from the Latin word aurum."
+    },
+    {
+      "question": "Which country is home to the kangaroo?",
+      "answers": [
+        "New Zealand",
+        "South Africa",
+        "Australia",
+        "Brazil"
+      ],
+      "correct": 2,
+      "category": "Geography",
+      "points": 100
+    },
+    {
+      "question": "Which is faster: a cheetah running at full speed or a peregrine falcon diving?",
+      "answers": [
+        "The cheetah",
+        "The peregrine falcon",
+        "They are exactly tied",
+        "Neither — a horse is faster"
+      ],
+      "correct": 1,
+      "category": "Animals",
+      "points": 300,
+      "explanation": "A diving peregrine falcon reaches over 320 km/h, far beyond the cheetah's ~100 km/h."
+    },
+    {
+      "question": "What will the birthday child definitely still refuse to give up in 20 years?",
+      "answers": [
+        "That one hoodie",
+        "Filthy socks",
+        "Bedtime snacks",
+        "Their phone charger"
+      ],
+      "correct": 0,
+      "category": "🎂 Birthday",
+      "points": 100,
+      "birthday": true,
+      "bonusPoints": 25,
+      "explanation": "Replace this with an inside joke about your friend — then mark it \"birthday\": true."
+    },
+    {
+      "question": "Which of these is the birthday child's most likely retirement plan?",
+      "answers": [
+        "Hammock on a beach, phone off",
+        "Famous quiz-show champion",
+        "Professional couch tester",
+        "Finally learning to juggle"
+      ],
+      "correct": 0,
+      "category": "🎂 Birthday",
+      "points": 100,
+      "birthday": true,
+      "bonusPoints": 50
+    }
+  ]
+}
