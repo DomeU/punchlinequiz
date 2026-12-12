@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punchline Quiz</title>
+<style>
+  :root{
+    --bg:#0d0a1f; --bg2:#1b1035; --panel:rgba(255,255,255,.07); --panel-border:rgba(255,255,255,.16);
+    --text:#ffffff; --muted:#b9b3d6; --accent:#ffd23f; --accent2:#ff5d8f;
+    --correct:#22c55e; --correct-bg:rgba(34,197,94,.22); --wrong:#ef4444; --wrong-bg:rgba(239,68,68,.22);
+    --radius:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 600px at 15% -10%, rgba(255,93,143,.35), transparent 60%),
+      radial-gradient(900px 700px at 90% 110%, rgba(124,58,237,.45), transparent 60%),
+      radial-gradient(600px 400px at 85% 10%, rgba(255,210,63,.18), transparent 60%),
+      linear-gradient(160deg,var(--bg2),var(--bg));
+    overflow:hidden;
+  }
+  .hidden{display:none !important}
+  button{font-family:inherit; cursor:pointer}
+  .view{height:100vh; height:100dvh; display:flex; flex-direction:column}
+
+  /* ---------- Setup ---------- */
+  .setup-header{padding:22px 32px 6px; display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .setup-header h1{margin:0; font-size:clamp(30px,4.5vw,52px); line-height:1; letter-spacing:-.02em}
+  .setup-header h1 .pop{color:var(--accent)}
+  .setup-header p{margin:8px 0 0; color:var(--muted); font-size:clamp(14px,1.6vw,18px)}
+  .setup-main{flex:1; min-height:0; overflow-y:auto; display:grid; grid-template-columns:390px 1fr; gap:22px; padding:18px 32px 24px}
+  .card{background:var(--panel); border:1px solid var(--panel-border); border-radius:var(--radius); backdrop-filter:blur(10px); padding:22px}
+  .card h2{margin:0 0 14px; font-size:20px}
+  .add-row{display:flex; gap:14px; align-items:flex-start}
+  #previewLogo{flex:0 0 auto}
+  .add-fields{flex:1; min-width:0}
+  label.flabel{display:block; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:7px}
+  #teamName{width:100%; font-size:20px; font-weight:650; color:var(--text); background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.2); border-radius:14px; padding:13px 15px; outline:none}
+  #teamName:focus{border-color:var(--accent)}
+  #teamName::placeholder{color:#8f89b8; font-weight:400}
+  .hint{color:var(--muted); font-size:13px; margin-top:8px; line-height:1.45}
+  .btn{border:none; border-radius:999px; font-weight:800; color:#1c1205; background:linear-gradient(180deg,#ffe066,var(--accent)); padding:14px 24px; font-size:17px; box-shadow:0 8px 24px rgba(255,210,63,.35); transition:transform .12s, box-shadow .12s, opacity .12s}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 28px rgba(255,210,63,.45)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.4; cursor:not-allowed; transform:none; box-shadow:none}
+  .btn-ghost{background:rgba(255,255,255,.1); color:var(--text); border:1px solid var(--panel-border); box-shadow:none; font-size:14px; padding:10px 16px}
+  .btn-ghost:hover{background:rgba(255,255,255,.18); box-shadow:none}
+  #addTeamBtn{width:100%; margin-top:16px}
+  .toggles{margin-top:20px; display:flex; flex-direction:column; gap:11px}
+  .toggles label{display:flex; gap:10px; align-items:flex-start; font-size:15px; cursor:pointer; line-height:1.35}
+  .toggles input{width:20px; height:20px; accent-color:var(--accent); flex:0 0 auto; margin-top:1px}
+  .toggles small{display:block; color:var(--muted); font-size:12.5px}
+  .source-box{margin-top:20px; border-top:1px solid var(--panel-border); padding-top:16px}
+  #sourceStatus{font-size:14px; line-height:1.5; margin:0 0 10px}
+  #sourceStatus.ok{color:#86efac} #sourceStatus.warn{color:#fcd34d}
+  .team-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:16px; align-content:start}
+  .team-card{position:relative; background:var(--panel); border:1px solid var(--panel-border); border-radius:var(--radius); padding:20px 14px 16px; text-align:center; animation:pop .25s ease}
+  .team-card .tname{font-size:20px; font-weight:800; margin-top:11px; overflow-wrap:anywhere}
+  .team-card .tbtns{display:flex; gap:8px; justify-content:center; margin-top:13px}
+  .icon-btn{border:1px solid var(--panel-border); background:rgba(255,255,255,.1); color:var(--text); border-radius:999px; width:38px; height:38px; font-size:17px; display:inline-flex; align-items:center; justify-content:center}
+  .icon-btn:hover{background:rgba(255,255,255,.22)}
+  .icon-btn.danger:hover{background:rgba(239,68,68,.4)}
+  .empty-teams{border:2px dashed rgba(255,255,255,.25); border-radius:var(--radius); padding:38px 20px; text-align:center; color:var(--muted); font-size:17px; line-height:1.6}
+  .setup-footer{padding:0 32px 24px; display:flex; justify-content:flex-end; align-items:center; gap:16px}
+  #startBtn{font-size:clamp(18px,2.2vw,24px); padding:17px 38px}
+  .shake{animation:shake .35s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+  @keyframes pop{from{transform:scale(.92); opacity:0}to{transform:scale(1); opacity:1}}
+
+  .team-logo{border-radius:26%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-weight:900; box-shadow:inset 0 -8px 18px rgba(0,0,0,.25), 0 10px 24px rgba(0,0,0,.35); flex:0 0 auto; user-select:none}
+  .team-logo .emoji{line-height:1}
+  .team-logo .initials{letter-spacing:.02em; text-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+  /* ---------- Quiz ---------- */
+  .quiz-header{display:flex; align-items:center; gap:14px; padding:13px 22px; border-bottom:1px solid var(--panel-border); background:rgba(0,0,0,.22)}
+  .quiz-header .brand{font-weight:900; font-size:19px; white-space:nowrap}
+  .quiz-header .brand span{color:var(--accent)}
+  #progressWrap{flex:1; min-width:90px}
+  #progressLabel{font-size:13px; color:var(--muted); font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:5px; white-space:nowrap}
+  #progressBar{height:10px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden}
+  #progressFill{height:100%; width:0%; background:linear-gradient(90deg,var(--accent2),var(--accent)); border-radius:999px; transition:width .4s ease}
+  #scoreboard{display:flex; gap:8px; overflow-x:auto; padding-bottom:2px}
+  .score-pill{display:flex; align-items:center; gap:8px; border:2px solid transparent; background:rgba(255,255,255,.09); color:var(--text); border-radius:999px; padding:5px 13px 5px 6px; font-size:15px; font-weight:750; white-space:nowrap}
+  .score-pill .pts{color:var(--accent); font-weight:900}
+  .score-pill.active{border-color:var(--accent); background:rgba(255,210,63,.16)}
+  .score-pill:disabled{cursor:default}
+  .quiz-main{flex:1; min-height:0; display:flex; flex-direction:column; padding:14px 30px 8px; gap:12px}
+  #categoryChip{align-self:center; background:rgba(255,255,255,.12); border:1px solid var(--panel-border); color:var(--muted); font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:12.5px; padding:6px 15px; border-radius:999px}
+  #categoryChip:empty{display:none}
+  #currentTeamBar{align-self:center; font-size:15px; color:var(--muted); font-weight:700}
+  #currentTeamBar b{color:var(--accent)}
+  #questionBox{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:4px 10px}
+  #questionText{margin:0; text-align:center; font-weight:900; line-height:1.08; letter-spacing:-.02em; width:100%; text-shadow:0 6px 30px rgba(0,0,0,.4)}
+  #questionText.enter{animation:qpop .38s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes qpop{from{transform:scale(.9) translateY(14px); opacity:0}to{transform:scale(1) translateY(0); opacity:1}}
+  #answersGrid{flex:1; min-height:0; display:grid; gap:16px; padding:4px 2px 6px}
+  .answer-btn{position:relative; display:flex; align-items:center; gap:16px; text-align:left; min-height:0; overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06)); border:2px solid rgba(255,255,255,.2); border-radius:var(--radius);
+    color:var(--text); padding:16px 22px; transition:transform .12s, background .15s, border-color .15s}
+  .answer-btn:hover:not(:disabled){transform:translateY(-3px) scale(1.01); border-color:var(--accent); background:linear-gradient(180deg,rgba(255,210,63,.2),rgba(255,255,255,.08))}
+  .answer-btn .letter{flex:0 0 auto; width:52px; height:52px; border-radius:50%; background:rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900}
+  .answer-btn .atext{font-size:clamp(19px,2.6vw,36px); font-weight:750; line-height:1.2; overflow-wrap:anywhere}
+  .answer-btn .mark{margin-left:auto; font-size:clamp(24px,3vw,40px); flex:0 0 auto}
+  .answer-btn.correct{background:var(--correct-bg); border-color:var(--correct); box-shadow:0 0 0 3px rgba(34,197,94,.35)}
+  .answer-btn.correct .letter{background:var(--correct); border-color:var(--correct)}
+  .answer-btn.wrong{background:var(--wrong-bg); border-color:var(--wrong); animation:shake .35s ease}
+  .answer-btn.wrong .letter{background:var(--wrong); border-color:var(--wrong)}
+  .answer-btn.dim{opacity:.42}
+  .answer-btn:disabled{cursor:default}
+  .quiz-footer{display:flex; align-items:center; gap:18px; padding:10px 30px 20px; min-height:78px}
+  #feedback{flex:1; font-size:clamp(16px,2vw,23px); font-weight:800; line-height:1.35}
+  #feedback .expl{display:block; font-size:clamp(13px,1.5vw,17px); color:var(--muted); font-weight:600; margin-top:3px}
+  #feedback.good{color:#4ade80} #feedback.bad{color:#f87171}
+  #nextBtn{font-size:clamp(17px,2vw,22px); padding:16px 32px; white-space:nowrap}
+
+  /* ---------- Final ---------- */
+  .final-main{flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; padding:28px 24px; gap:20px}
+  .final-main h2{margin:0; font-size:clamp(30px,5vw,54px); text-align:center}
+  #winnerLine{font-size:clamp(18px,2.4vw,26px); color:var(--muted); text-align:center; margin-top:-8px}
+  #winnerLine b{color:var(--accent)}
+  .rank-list{width:min(640px,100%); display:flex; flex-direction:column; gap:10px}
+  .rank-row{display:flex; align-items:center; gap:15px; background:var(--panel); border:1px solid var(--panel-border); border-radius:16px; padding:13px 18px; font-size:19px; font-weight:750}
+  .rank-row .place{font-size:24px; width:38px; text-align:center; flex:0 0 auto}
+  .rank-row .rname{flex:1; overflow-wrap:anywhere}
+  .rank-row .rpts{color:var(--accent); font-weight:900}
+  .rank-row.first{border-color:var(--accent); background:rgba(255,210,63,.14)}
+  .final-btns{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
+
+  .confetti{position:fixed; top:-14px; width:11px; height:15px; z-index:60; pointer-events:none; border-radius:2px}
+  kbd{background:rgba(255,255,255,.15); border-radius:6px; padding:1px 7px; font-family:inherit; font-size:.85em}
+
+  /* ---------- Mode picker / lobby / phone ---------- */
+  .mode-box{margin-top:22px; border-top:1px solid var(--panel-border); padding-top:18px}
+  .mode-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .mode-card{background:rgba(255,255,255,.06); border:2px solid rgba(255,255,255,.18); border-radius:16px; color:var(--text); padding:14px 12px; font-size:26px; text-align:center; transition:border-color .15s, background .15s}
+  .mode-card b{display:block; font-size:16px; margin:6px 0 3px}
+  .mode-card small{display:block; color:var(--muted); font-size:12.5px; line-height:1.35}
+  .mode-card:hover{border-color:rgba(255,210,63,.6)}
+  .mode-card.selected{border-color:var(--accent); background:rgba(255,210,63,.14)}
+  .status-ok{color:#86efac !important}
+  .status-warn{color:#fcd34d !important}
+  .toggles.disabled{opacity:.35; pointer-events:none}
+  #buzzBanner{align-self:center; display:flex; align-items:center; gap:16px; background:rgba(239,68,68,.18); border:3px solid var(--wrong); border-radius:999px; padding:10px 22px 10px 12px; font-size:clamp(18px,2.6vw,30px); font-weight:900; animation:pop .3s ease; max-width:100%}
+  #buzzBanner .bb-text{overflow-wrap:anywhere}
+  #buzzBanner.correct-state{background:rgba(34,197,94,.18); border-color:var(--correct)}
+  #buzzBanner.wrong-state{background:rgba(239,68,68,.18); border-color:var(--wrong)}
+  #countdownNum{font-size:clamp(34px,5vw,54px); color:var(--accent); font-weight:900; min-width:64px; text-align:center; line-height:1}
+  .qr-wrap{background:#fff; padding:16px; border-radius:20px; display:inline-block; box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .qr-wrap svg{display:block}
+  .join-url{font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:clamp(15px,2vw,21px); color:var(--accent); overflow-wrap:anywhere; text-align:center}
+  .room-code{font-size:clamp(20px,3vw,30px); font-weight:900; letter-spacing:.18em}
+  #qrModal{position:fixed; inset:0; z-index:80; background:rgba(5,2,15,.78); display:flex; align-items:center; justify-content:center; padding:20px}
+  .qr-modal-card{background:#1b1035; border:1px solid var(--panel-border); border-radius:26px; padding:26px 30px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; max-width:94vw}
+  .qr-modal-card h3{margin:0; font-size:24px}
+
+  /* ---------- Phone (answering machine) ---------- */
+  #phoneView{touch-action:manipulation; user-select:none; -webkit-user-select:none}
+  #phoneJoin{flex:1; min-height:0; overflow-y:auto; width:min(480px,100%); margin:0 auto; padding:26px 20px 40px; display:flex; flex-direction:column; gap:18px}
+  #phoneJoin h1{margin:0; font-size:30px; text-align:center}
+  #phoneName{width:100%; font-size:19px; font-weight:650; color:var(--text); background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.2); border-radius:14px; padding:13px 15px; outline:none}
+  #phoneName:focus{border-color:var(--accent)}
+  .phone-team-grid{display:grid; grid-template-columns:1fr 1fr; gap:11px}
+  .phone-team{background:var(--panel); border:2px solid var(--panel-border); border-radius:16px; color:var(--text); padding:14px 8px; display:flex; flex-direction:column; align-items:center; gap:8px; font-size:16px; font-weight:800}
+  .phone-team.selected{border-color:var(--accent); background:rgba(255,210,63,.15)}
+  #phoneMain{flex:1; min-height:0; display:flex; flex-direction:column}
+  .phone-header{display:flex; align-items:center; gap:11px; padding:13px 16px; border-bottom:1px solid var(--panel-border); background:rgba(0,0,0,.25)}
+  .phone-header .pwho{flex:1; min-width:0; line-height:1.3}
+  .phone-header .pwho b{display:block; font-size:17px; overflow-wrap:anywhere}
+  .phone-header .pwho span{color:var(--muted); font-size:13px}
+  #phoneStatus{padding:16px 20px 4px; font-size:19px; font-weight:700; text-align:center; line-height:1.45}
+  #phoneCountdown{font-size:64px; font-weight:900; color:var(--accent); text-align:center; line-height:1.1; min-height:72px}
+  #phoneCountdown:empty{min-height:0}
+  #phoneBuzzWrap{flex:1; display:flex; align-items:center; justify-content:center; padding:14px 20px}
+  #buzzBtn{width:min(74vw,300px); aspect-ratio:1; border-radius:50%; border:6px solid rgba(255,255,255,.55); background:radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 65%); color:#fff; font-size:clamp(30px,9vw,42px); font-weight:900; letter-spacing:.04em; box-shadow:0 18px 44px rgba(220,38,38,.5); touch-action:manipulation}
+  #buzzBtn:active:not(:disabled){transform:scale(.95)}
+  #buzzBtn:disabled{opacity:.55}
+  #phoneAnswers{flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:12px 18px 22px}
+  .phone-answer{display:flex; align-items:center; gap:13px; text-align:left; background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06)); border:2px solid rgba(255,255,255,.22); border-radius:16px; color:var(--text); padding:16px 17px; font-size:19px; font-weight:750; min-height:66px}
+  .phone-answer .letter{flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; font-weight:900}
+  .phone-answer.selected{border-color:var(--accent); background:rgba(255,210,63,.2)}
+  .phone-answer:disabled{opacity:.55}
+  #phoneResult{padding:6px 22px 26px; font-size:20px; font-weight:800; text-align:center; line-height:1.5}
+  #phoneResult .pts{color:var(--accent)}
+  .phone-ranks{display:flex; flex-direction:column; gap:7px; width:100%; margin-top:8px}
+  .phone-ranks div{background:var(--panel); border-radius:12px; padding:10px 14px; font-size:16px}
+  .team-card.birthday{border:2px solid var(--accent); box-shadow:0 0 0 3px rgba(255,210,63,.25), 0 10px 24px rgba(0,0,0,.35)}
+  .icon-btn.active-bday{background:rgba(255,210,63,.3); border-color:var(--accent)}
+  #birthdayPanel{background:linear-gradient(135deg, rgba(255,210,63,.18), rgba(255,93,143,.14)); border:2px solid var(--accent); border-radius:18px; padding:14px 18px; margin-top:14px; text-align:center}
+  #birthdayPanelTitle{font-size:clamp(18px,2.4vw,26px); font-weight:900; color:var(--accent)}
+  #birthdayAnswerText{font-size:clamp(22px,3.4vw,38px); font-weight:800; margin:8px 0; overflow-wrap:anywhere}
+  #birthdayVoteInfo{font-size:clamp(16px,2vw,22px); font-weight:750; color:var(--muted)}
+  #soloBirthdayRow{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+  #soloBirthdayInput{flex:1; min-width:240px; max-width:560px; font-size:19px; font-weight:650; color:var(--text); background:rgba(0,0,0,.4); border:2px solid rgba(255,255,255,.25); border-radius:12px; padding:12px 14px; outline:none}
+  #hostLinkInput{width:min(620px,92%); font-size:17px; font-weight:650; color:var(--text); background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.2); border-radius:12px; padding:12px 14px; outline:none; text-align:center}
+  #phoneBirthday{padding:14px 18px; display:flex; flex-direction:column; gap:12px}
+  #phoneBirthdayInput{width:100%; font-size:19px; font-weight:650; color:var(--text); background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.2); border-radius:14px; padding:14px 15px; outline:none}
+  #phoneVoteWrap{padding:14px 18px 22px; display:flex; flex-direction:column; gap:12px; align-items:stretch; text-align:center}
+  #phoneVoteAnswer{font-size:24px; font-weight:800; overflow-wrap:anywhere; background:linear-gradient(180deg,rgba(255,210,63,.18),rgba(255,255,255,.06)); border:2px solid var(--accent); border-radius:16px; padding:18px}
+  #phoneVoteCount{color:var(--muted); font-weight:700; font-size:16px}
+  @media (max-width:900px){
+    .setup-main{grid-template-columns:1fr; padding:16px 18px 20px}
+    .setup-header,.setup-footer{padding-left:18px; padding-right:18px}
+    .quiz-main{padding:12px 16px 6px}
+    .quiz-footer{padding:8px 16px 16px}
+    .quiz-header{flex-wrap:wrap}
+    #progressWrap{order:3; flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= SETUP ================= -->
+<section class="view" id="setupView">
+  <header class="setup-header">
+    <div>
+      <h1>Punchline <span class="pop">Quiz</span> 🎤</h1>
+      <p>Create your teams, hit start, and battle for the crown.</p>
+    </div>
+  </header>
+
+  <div class="setup-main">
+    <div class="card">
+      <h2>➕ New team</h2>
+      <form id="addTeamForm" autocomplete="off">
+        <div class="add-row">
+          <div id="previewLogo"></div>
+          <div class="add-fields">
+            <label class="flabel" for="teamName">Team name</label>
+            <input id="teamName" type="text" maxlength="24" placeholder="e.g. The Brainstorms">
+            <div class="hint">A logo is generated automatically from the name — press 🎲 next to it to re-roll the style.</div>
+          </div>
+        </div>
+        <button class="btn" id="addTeamBtn" type="submit">Add team</button>
+      </form>
+
+      <div class="mode-box">
+        <span class="flabel">Game mode</span>
+        <div class="mode-cards">
+          <button type="button" class="mode-card selected" id="modeSoloBtn">🎤<b>On this screen</b><small>Players click the answers on this computer</small></button>
+          <button type="button" class="mode-card" id="modePhoneBtn">📱<b>Phone buzzers</b><small>Players join by QR code and buzz in with their phones</small></button>
+        </div>
+                <p id="phoneModeStatus" class="hint hidden" style="margin-top:12px"></p>
+        <div id="manualJoinBox" class="hidden" style="display:flex; gap:8px; margin-top:12px; align-items:center">
+          <input id="manualRoomCode" type="text" maxlength="8" placeholder="ROOM CODE" autocomplete="off" style="flex:1; min-width:0; text-transform:uppercase; font-size:17px; font-weight:800; letter-spacing:.12em; color:var(--text); background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.2); border-radius:12px; padding:11px 13px; outline:none">
+          <button class="btn btn-ghost" id="manualJoinBtn" type="button">Join 📱</button>
+        </div>
+        <div class="hint hidden" id="manualJoinHint" style="margin-top:8px">On a phone: open this same quiz page (file or link), choose <b>Phone buzzers</b>, then enter the room code from the big screen.</div>
+      </div>
+      <div class="toggles" id="togglesBox">
+        <label><input type="checkbox" id="shuffleOpt" checked><span>Shuffle questions<small>Random order instead of the order in questions.json</small></span></label>
+        <label><input type="checkbox" id="rotateOpt" checked><span>Rotate turns<small>Each question is played by the next team in turn</small></span></label>
+      </div>
+
+      <div class="hint" style="margin-top:14px">🎂 <b>Birthday child:</b> mark one team with the cake button on its card. On questions with <code>"birthday": true</code> in the JSON, that team gives an extra answer — everyone else votes on it (in phone mode on their phones, on this screen by clicking +1 vote). Every vote pays bonus points to the birthday team.</div>
+      <div class="source-box">
+        <span class="flabel">Questions</span>
+        <p id="sourceStatus">⏳ Loading questions.json …</p>
+        <button class="btn btn-ghost" id="loadFileBtn" type="button">📂 Load a different .json file</button>
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+        <div class="hint" style="margin-top:12px">Format: an array of <code>{ "question", "answers": [...], "correct": 0 }</code> — see <code>questions.json</code>. You can also drag &amp; drop a .json file anywhere.</div>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="margin:4px 0 14px">Your teams <span id="teamCount" style="color:var(--muted); font-size:15px"></span></h2>
+      <div class="team-grid" id="teamGrid"></div>
+      <div class="empty-teams hidden" id="emptyTeams">No teams yet.<br>Type a name on the left and hit <b>Add team</b> — the logo comes for free. 🏆</div>
+    </div>
+  </div>
+
+  <footer class="setup-footer">
+    <span class="hint" style="margin:0">Keys in the quiz: <kbd>1</kbd>–<kbd>9</kbd> answer · <kbd>Enter</kbd> next</span>
+    <button class="btn" id="startBtn">Start quiz ▶</button>
+  </footer>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="view hidden" id="quizView">
+  <header class="quiz-header">
+    <button class="btn btn-ghost" id="backBtn" type="button">← Setup</button>
+    <div class="brand">Punchline <span>Quiz</span></div>
+    <div id="progressWrap">
+      <div id="progressLabel">Question 1 / 10</div>
+      <div id="progressBar"><div id="progressFill"></div></div>
+    </div>
+    <button class="btn btn-ghost hidden" id="showQrBtn" type="button" title="Show join QR code">📱 QR</button><div id="scoreboard" aria-label="Scores"></div>
+  </header>
+
+  <main class="quiz-main">
+    <div id="categoryChip"></div>
+    <div id="currentTeamBar"></div>
+    <div id="buzzBanner" class="hidden"><span id="buzzBannerLogo"></span><span class="bb-text" id="buzzBannerText"></span><span id="countdownNum"></span></div>
+    <div id="questionBox"><h2 id="questionText"></h2></div>
+    <div id="answersGrid"></div>
+    <div id="birthdayPanel" class="hidden">
+      <div id="birthdayPanelTitle"></div>
+      <div id="birthdayAnswerText"></div>
+      <div id="soloBirthdayRow" class="hidden"><input id="soloBirthdayInput" type="text" maxlength="140" placeholder="Type the birthday child's answer..." autocomplete="off"><button class="btn" id="soloBirthdaySubmit" type="button">Submit answer</button></div>
+      <div id="birthdayVoteInfo"></div>
+      <button class="btn btn-ghost hidden" id="soloVoteBtn" type="button" style="margin-top:10px">+1 vote</button>
+    </div>
+  </main>
+
+  <footer class="quiz-footer">
+    <div id="feedback" aria-live="polite"></div>
+    <button class="btn hidden" id="birthdayBtn" type="button">Birthday</button><button class="btn btn-ghost hidden" id="revealBtn" type="button">Reveal answer 👁</button><button class="btn hidden" id="nextBtn" type="button">Next question →</button>
+  </footer>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="view hidden" id="finalView">
+  <main class="final-main">
+    <h2>🏆 Final results</h2>
+    <div id="winnerLine"></div>
+    <div class="rank-list" id="rankList"></div>
+    <div class="final-btns">
+      <button class="btn" id="againBtn" type="button">↻ Play again</button>
+      <button class="btn btn-ghost" id="finalBackBtn" type="button">← Back to setup</button>
+    </div>
+  </main>
+</section>
+
+<!-- ================= LOBBY (phone mode) ================= -->
+<section class="view hidden" id="lobbyView">
+  <main class="final-main">
+    <div class="brand" style="font-weight:900; font-size:19px">Punchline <span style="color:var(--accent)">Quiz</span> 📱</div>
+    <h2>Scan to join the game</h2>
+    <div id="winnerLine" style="margin-top:0">Open the code with your phone camera — everyone needs the same Wi-Fi.</div>
+    <div class="qr-wrap"><div id="qrBox"></div></div>
+    <div class="join-url" id="joinUrlText"></div>
+    <label class="flabel" for="hostLinkInput">Address this quiz is hosted on (encoded in the QR code)</label>
+    <input id="hostLinkInput" type="text" placeholder="http://192.168.1.10:8000/index.html" autocomplete="off" spellcheck="false">
+    <div class="hint" id="hostLinkHint" style="max-width:640px"></div>
+    <div class="room-code">ROOM <span id="roomCodeText"></span></div>
+    <div class="rank-list" id="playerList"></div>
+    <div class="final-btns">
+      <button class="btn" id="beginBtn" type="button">Begin quiz ▶</button>
+      <button class="btn btn-ghost" id="lobbyBackBtn" type="button">← Back to setup</button>
+    </div>
+  </main>
+</section>
+
+<!-- QR overlay during the quiz -->
+<div id="qrModal" class="hidden">
+  <div class="qr-modal-card">
+    <h3>Scan to join 📱</h3>
+    <div class="qr-wrap"><div id="qrBoxModal"></div></div>
+    <div class="join-url" id="joinUrlTextModal"></div>
+    <div class="room-code" style="font-size:19px">ROOM <span id="roomCodeTextModal"></span></div>
+    <button class="btn btn-ghost" id="closeQrBtn" type="button">Close ✕</button>
+  </div>
+</div>
+
+<!-- ================= PHONE (answering machine) ================= -->
+<section class="view hidden" id="phoneView">
+  <div id="phoneJoin" class="hidden">
+    <h1>Punchline <span style="color:var(--accent)">Quiz</span> 🎤</h1>
+    <div style="text-align:center; color:var(--muted)">You're joining room <b id="phoneRoomCode" style="color:var(--text)"></b></div>
+    <div>
+      <label class="flabel" for="phoneName">Your name (optional)</label>
+      <input id="phoneName" type="text" maxlength="24" placeholder="e.g. Alex" autocomplete="off">
+    </div>
+    <div>
+      <span class="flabel">Which team do you play for?</span>
+      <div class="phone-team-grid" id="phoneTeamList"></div>
+    </div>
+    <button class="btn" id="phoneJoinBtn" type="button" style="font-size:20px; padding:16px">Join game 🎉</button>
+    <div id="phoneJoinError" style="color:#f87171; text-align:center; font-weight:700"></div>
+  </div>
+
+  <div id="phoneMain" class="hidden">
+    <header class="phone-header">
+      <span id="phoneTeamBadge"></span>
+      <div class="pwho"><b id="phoneTeamName"></b><span id="phonePlayerName"></span></div>
+      <button class="btn btn-ghost" id="phoneLeaveBtn" type="button">Leave</button>
+    </header>
+    <div id="phoneStatus">Connecting…</div>
+    <div id="phoneCountdown"></div>
+    <div id="phoneBuzzWrap" class="hidden"><button id="buzzBtn" type="button">🚨<br>BUZZ!</button></div>
+    <div id="phoneAnswers" class="hidden"></div>
+    <div id="phoneBirthday" class="hidden"><input id="phoneBirthdayInput" type="text" maxlength="140" placeholder="Your answer..." autocomplete="off"><button class="btn" id="phoneBirthdaySubmit" type="button" style="font-size:19px; padding:15px">Submit my answer</button></div>
+    <div id="phoneVoteWrap" class="hidden"><div id="phoneVoteAnswer"></div><button class="btn" id="phoneVoteBtn" type="button" style="font-size:19px; padding:15px">Vote</button><div id="phoneVoteCount"></div></div>
+    <div id="phoneResult"></div>
+  </div>
+</section>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+"use strict";
+
+/* Fallback used only when questions.json cannot be fetched
+   (e.g. opening index.html directly via file://). */
+const FALLBACK_QUESTIONS = [
+  {question:"Which planet is known as the Red Planet?", answers:["Venus","Mars","Jupiter","Mercury"], correct:1},
+  {question:"How many sides does a hexagon have?", answers:["Five","Six","Seven","Eight"], correct:1},
+  {question:"What is the capital of Japan?", answers:["Seoul","Beijing","Tokyo","Bangkok"], correct:2},
+  {question:"Which animal is known as man's best friend?", answers:["Cat","Horse","Dog","Parrot"], correct:2},
+  {question:"What do bees produce?", answers:["Milk","Honey","Silk","Wax only"], correct:1},
+  {question:"Which is the largest ocean on Earth?", answers:["Atlantic","Indian","Arctic","Pacific"], correct:3},
+  {question:"What will the birthday child definitely still refuse to give up in 20 years?", answers:["That one hoodie","Filthy socks","Bedtime snacks","Their phone charger"], correct:0, birthday:true, bonusPoints:25, category:"Birthday"},
+];
+
+/* ---------- Auto logos ---------- */
+const LOGO_PALETTES = [
+  ["#f59e0b","#ef4444"],["#8b5cf6","#ec4899"],["#06b6d4","#3b82f6"],
+  ["#22c55e","#14b8a6"],["#f97316","#eab308"],["#ec4899","#8b5cf6"],
+  ["#3b82f6","#06b6d4"],["#ef4444","#f97316"],["#84cc16","#22c55e"],["#a855f7","#6366f1"]
+];
+const LOGO_EMOJIS = ["🦊","🐯","🦁","🚀","🎯","👑","⚡","🔥","⭐","🎲","🍀","💎","🏆","🎸","🧠","🐙","🦄","🐼","🎭","🌈"];
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))|0; } return Math.abs(h); }
+function initialsOf(name){
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if(!words.length) return "?";
+  if(words.length===1) return words[0].slice(0,2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+function logoHTML(name, seed, size){
+  const h = hashStr(name + "#" + seed);
+  const pal = LOGO_PALETTES[h % LOGO_PALETTES.length];
+  const emoji = LOGO_EMOJIS[Math.floor(h / 7) % LOGO_EMOJIS.length];
+  const eSize = Math.round(size * 0.42), iSize = Math.max(11, Math.round(size * 0.27));
+  return `<div class="team-logo" style="width:${size}px;height:${size}px;background:linear-gradient(135deg,${pal[0]},${pal[1]})" title="${name.replace(/"/g,"&quot;")}">
+    <span class="emoji" style="font-size:${eSize}px">${emoji}</span>
+    <span class="initials" style="font-size:${iSize}px">${initialsOf(name)}</span></div>`;
+}
+
+/* ---------- QR code generator (byte mode, EC level L, versions 1-6, mask 0) ---------- */
+/*QR-BEGIN*/
+const QR_CAP = [19,34,55,80,108,136];       // data codewords per version (level L)
+const QR_ECLEN = [7,10,15,20,26,18];        // ECC codewords per block
+const QR_BLOCKS = [1,1,1,1,1,2];
+const QR_ALIGN = [[], [6,18], [6,22], [6,26], [6,30], [6,34]];
+const GF_EXP = new Array(512), GF_LOG = new Array(256);
+(function(){ let x=1; for(let i=0;i<255;i++){ GF_EXP[i]=x; GF_LOG[x]=i; x<<=1; if(x&0x100) x^=0x11d; } for(let i=255;i<512;i++) GF_EXP[i]=GF_EXP[i-255]; })();
+function gfMul(a,b){ return (a && b) ? GF_EXP[GF_LOG[a]+GF_LOG[b]] : 0; }
+function rsDivisor(degree){
+  const result = new Array(degree).fill(0); result[degree-1] = 1;
+  let root = 1;
+  for(let i=0;i<degree;i++){
+    for(let j=0;j<result.length;j++){
+      result[j] = gfMul(result[j], root);
+      if(j+1 < result.length) result[j] ^= result[j+1];
+    }
+    root = gfMul(root, 0x02);
+  }
+  return result;
+}
+function rsRemainder(data, divisor){
+  const result = new Array(divisor.length).fill(0);
+  for(const b of data){
+    const factor = b ^ result.shift(); result.push(0);
+    for(let i=0;i<result.length;i++) result[i] ^= gfMul(divisor[i], factor);
+  }
+  return result;
+}
+function buildQrMatrix(text){
+  const bytes = Array.from(new TextEncoder().encode(text));
+  let version = 6;
+  for(let v=1;v<=6;v++){ if(bytes.length <= QR_CAP[v-1]-2){ version=v; break; } }
+  const capBits = QR_CAP[version-1]*8;
+  const bits = [];
+  const pushBits = (val, len) => { for(let i=len-1;i>=0;i--) bits.push((val>>>i)&1); };
+  pushBits(0b0100, 4); pushBits(bytes.length, 8);
+  for(const b of bytes) pushBits(b, 8);
+  const term = Math.min(4, capBits - bits.length);
+  for(let i=0;i<term;i++) bits.push(0);
+  while(bits.length % 8) bits.push(0);
+  for(let pad=0xEC; bits.length < capBits; pad ^= 0xEC ^ 0x11) pushBits(pad, 8);
+  const dataCw = [];
+  for(let i=0;i<bits.length;i+=8){ let b=0; for(let j=0;j<8;j++) b=(b<<1)|bits[i+j]; dataCw.push(b); }
+  const ecLen = QR_ECLEN[version-1], nBlocks = QR_BLOCKS[version-1], divisor = rsDivisor(ecLen);
+  const blocks = [], ecBlocks = [];
+  const perBlock = Math.floor(dataCw.length / nBlocks);
+  for(let b=0;b<nBlocks;b++){
+    const blk = dataCw.slice(b*perBlock, (b===nBlocks-1) ? dataCw.length : (b+1)*perBlock);
+    blocks.push(blk); ecBlocks.push(rsRemainder(blk, divisor));
+  }
+  const finalBits = [];
+  const maxLen = Math.max(...blocks.map(b=>b.length));
+  for(let i=0;i<maxLen;i++) for(const blk of blocks) if(i<blk.length) pushBitsTo(finalBits, blk[i], 8);
+  for(let i=0;i<ecLen;i++) for(const blk of ecBlocks) pushBitsTo(finalBits, blk[i], 8);
+  function pushBitsTo(arr, val, len){ for(let i=len-1;i>=0;i--) arr.push((val>>>i)&1); }
+  for(let i=0;i<(version===1?0:7);i++) finalBits.push(0);
+
+  const size = 17 + 4*version;
+  const modules = Array.from({length:size}, () => new Array(size).fill(0));
+  const isFunc = Array.from({length:size}, () => new Array(size).fill(false));
+  function setF(x, y, v){ if(x>=0 && x<size && y>=0 && y<size){ modules[y][x]=v; isFunc[y][x]=true; } }
+  function drawFinder(cx, cy){
+    for(let dy=-4;dy<=4;dy++) for(let dx=-4;dx<=4;dx++){
+      const d = Math.max(Math.abs(dx), Math.abs(dy));
+      setF(cx+dx, cy+dy, (d!==2 && d!==4) ? 1 : 0);
+    }
+  }
+  drawFinder(3,3); drawFinder(size-4,3); drawFinder(3,size-4);
+  const align = QR_ALIGN[version-1];
+  for(const a of align) for(const b of align){
+    if(isFunc[b][a]) continue;
+    for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){
+      const d = Math.max(Math.abs(dx), Math.abs(dy));
+      setF(a+dx, b+dy, d!==1 ? 1 : 0);
+    }
+  }
+  for(let i=0;i<size;i++){
+    if(!isFunc[6][i]) setF(i,6, i%2===0?1:0);
+    if(!isFunc[i][6]) setF(6,i, i%2===0?1:0);
+  }
+  // reserve format-info areas
+  for(let i=0;i<=5;i++) setF(8,i,0);
+  setF(8,7,0); setF(8,8,0); setF(7,8,0);
+  for(let i=9;i<15;i++) setF(14-i,8,0);
+  for(let i=0;i<8;i++) setF(size-1-i,8,0);
+  for(let i=8;i<15;i++) setF(8,size-15+i,0);
+  setF(8,size-8,1);
+  // place data bits (zigzag from bottom-right, skipping column 6)
+  let bi = 0;
+  for(let right=size-1; right>=1; right-=2){
+    if(right===6) right=5;
+    for(let vert=0;vert<size;vert++){
+      for(let j=0;j<2;j++){
+        const x = right-j;
+        const upward = ((right+1)&2)===0;
+        const y = upward ? size-1-vert : vert;
+        if(!isFunc[y][x]){ modules[y][x] = bi<finalBits.length ? finalBits[bi++] : 0; }
+      }
+    }
+  }
+  // mask 0: flip non-function modules where (row+col) is even
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++)
+    if(!isFunc[y][x] && (x+y)%2===0) modules[y][x] ^= 1;
+  // format bits: EC level L (01), mask 0
+  const fmtData = (0b01<<3) | 0;
+  let fmtRem = fmtData;
+  for(let i=0;i<10;i++) fmtRem = (fmtRem<<1) ^ ((fmtRem>>>9)*0x537);
+  const fmtBits = (((fmtData<<10) | fmtRem) ^ 0x5412) & 0x7FFF;
+  const getBit = (i) => (fmtBits>>>i)&1;
+  for(let i=0;i<=5;i++) setF(8,i,getBit(i));
+  setF(8,7,getBit(6)); setF(8,8,getBit(7)); setF(7,8,getBit(8));
+  for(let i=9;i<15;i++) setF(14-i,8,getBit(i));
+  for(let i=0;i<8;i++) setF(size-1-i,8,getBit(i));
+  for(let i=8;i<15;i++) setF(8,size-15+i,getBit(i));
+  setF(8,size-8,1);
+  return modules;
+}
+function makeQrSvg(text, px){
+  const m = buildQrMatrix(text), size = m.length, q = 2, total = size + q*2;
+  let d = "";
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++)
+    if(m[y][x]) d += "M" + (x+q) + " " + (y+q) + "h1v1h-1z";
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + (px||264) + '" height="' + (px||264) +
+    '" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#ffffff"/><path d="' + d + '" fill="#000000"/></svg>';
+}
+/*QR-END*/
+/* ---------- State ---------- */
+let teams = [
+  {name:"Die Schlauen", seed:0, score:0},
+  {name:"Team Blitz", seed:3, score:0}
+];
+let previewSeed = 0;
+let questions = [];
+let order = [];
+let currentQ = 0, currentTeam = 0, answered = false;
+let soloBdayStage = "none", soloBdayAnswer = "", soloBdayVotes = 0, soloBdayAwarded = false;
+let birthdayTimer = null;
+let hostLinkOverride = "";
+let mode = "solo";
+let roomCode = null, joinUrlStr = "", serverOk = false;
+let hostPeer = null, phonePeer = null, phoneConn = null;
+const hostConns = new Map();
+let netState = null;
+let cdTimer = null, scoredQ = -1, srvOffset = 0, lastState = null;
+
+const $ = id => document.getElementById(id);
+const views = {setup:$("setupView"), quiz:$("quizView"), final:$("finalView"), lobby:$("lobbyView")};
+function show(which){ for(const k in views) views[k].classList.toggle("hidden", k!==which); }
+
+/* ---------- Questions loading ---------- */
+function normalizeQuestions(data){
+  const arr = Array.isArray(data) ? data : (data && Array.isArray(data.questions) ? data.questions : null);
+  if(!arr) return [];
+  const out = [];
+  for(const q of arr){
+    if(!q || typeof q !== "object") continue;
+    const text = q.question ?? q.text ?? q.frage;
+    const rawAnswers = q.answers ?? q.options ?? q.choices ?? q.antworten;
+    if(typeof text !== "string" || !text.trim() || !Array.isArray(rawAnswers) || rawAnswers.length < 2) continue;
+    const answers = rawAnswers.map(a => (a && typeof a === "object") ? String(a.text ?? a.value ?? "") : String(a));
+    let correct = q.correct ?? q.correctIndex ?? q.answerIndex ?? q.correctAnswer ?? q.answer;
+    if(typeof correct === "string" && /^\d+$/.test(correct.trim())) correct = Number(correct.trim());
+    if(typeof correct === "string"){ const i = answers.findIndex(a => a.trim().toLowerCase() === correct.trim().toLowerCase()); correct = i; }
+    if(!Number.isInteger(correct) || correct < 0 || correct >= answers.length) continue;
+    out.push({
+      question:text.trim(), answers, correct,
+      category: (q.category ?? q.kategorie ?? ""),
+      explanation: (q.explanation ?? q.expl ?? ""),
+      points: Number.isFinite(+q.points) && +q.points > 0 ? +q.points : 100,
+      birthday: [q.birthday, q.birthdayQuestion, q.birthday_child, q.birthdayChild, q.isBirthday].some(v => v === true || v === 1 || v === "true" || v === "yes"),
+      bonusPoints: (() => { const b = +(q.bonusPoints ?? q.bonus ?? q.pointsPerVote ?? q.votePoints); return Number.isFinite(b) && b > 0 && b <= 1000 ? b : 25; })()
+    });
+  }
+  return out;
+}
+function setSourceStatus(msg, cls){ const el=$("sourceStatus"); el.textContent=msg; el.className=cls||""; }
+async function loadQuestions(){
+  try{
+    const res = await fetch("questions.json", {cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    questions = normalizeQuestions(data);
+    if(!questions.length) throw new Error("No valid questions found");
+    setSourceStatus(`✅ ${questions.length} questions loaded from questions.json`, "ok");
+  }catch(err){
+    questions = normalizeQuestions(FALLBACK_QUESTIONS);
+    setSourceStatus(`⚠️ questions.json not loaded (${err.message}). Using ${questions.length} built-in demo questions — start a local server (see README) or load your own .json file.`, "warn");
+  }
+  updateStartBtn();
+}
+function loadFromFile(file){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const qs = normalizeQuestions(JSON.parse(reader.result));
+      if(!qs.length) throw new Error("No valid questions in this file");
+      questions = qs;
+      setSourceStatus(`✅ ${qs.length} questions loaded from ${file.name}`, "ok");
+    }catch(err){
+      setSourceStatus(`❌ ${err.message}`, "warn");
+    }
+    updateStartBtn();
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Setup screen ---------- */
+function renderPreview(){
+  const name = $("teamName").value.trim() || "Your Team";
+  $("previewLogo").innerHTML = logoHTML(name, previewSeed, 92);
+}
+function renderTeams(){
+  const grid = $("teamGrid");
+  grid.innerHTML = "";
+  teams.forEach((t, i) => {
+    const card = document.createElement("div");
+    card.className = "team-card" + (t.birthday ? " birthday" : "");
+    card.innerHTML = `${logoHTML(t.name, t.seed, 86)}<div class="tname"></div>
+      <div class="tbtns">
+        <button type="button" class="icon-btn${t.birthday ? " active-bday" : ""}" title="${t.birthday ? "Birthday child team — click to remove" : "Mark as birthday child team"}" aria-label="Mark as birthday child">🎂</button>
+        <button type="button" class="icon-btn" title="Re-roll logo" aria-label="Re-roll logo">🎲</button>
+        <button type="button" class="icon-btn danger" title="Remove team" aria-label="Remove team">🗑</button>
+      </div>`;
+      card.querySelector(".tname").textContent = t.name;
+    card.querySelectorAll(".icon-btn")[0].onclick = () => { const was = !!t.birthday; teams.forEach(x => x.birthday = false); t.birthday = !was; renderTeams(); };
+    card.querySelectorAll(".icon-btn")[1].onclick = () => { t.seed++; renderTeams(); };
+    card.querySelectorAll(".icon-btn")[2].onclick = () => { teams.splice(i,1); renderTeams(); updateStartBtn(); };
+    grid.appendChild(card);
+  });
+  $("emptyTeams").classList.toggle("hidden", teams.length > 0);
+  $("teamCount").textContent = teams.length ? `(${teams.length})` : "";
+}
+function updateStartBtn(){
+  const base = teams.length >= 1 && questions.length >= 1;
+  $("startBtn").disabled = !(base && (mode === "solo" || serverOk));
+  $("startBtn").textContent = mode === "phones" ? "Create lobby & show QR 📱" : "Start quiz ▶";
+}
+
+$("teamName").addEventListener("input", renderPreview);
+$("addTeamForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("teamName").value.trim();
+  if(!name){ $("teamName").classList.remove("shake"); void $("teamName").offsetWidth; $("teamName").classList.add("shake"); return; }
+  if(teams.some(t => t.name.toLowerCase() === name.toLowerCase())){
+    $("teamName").classList.remove("shake"); void $("teamName").offsetWidth; $("teamName").classList.add("shake");
+    $("teamName").focus(); return;
+  }
+  teams.push({name, seed:previewSeed, score:0});
+  $("teamName").value = ""; previewSeed = 0;
+  renderPreview(); renderTeams(); updateStartBtn();
+  $("teamName").focus();
+});
+$("loadFileBtn").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", e => { loadFromFile(e.target.files[0]); e.target.value=""; });
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => {
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) loadFromFile(f);
+});
+
+/* ---------- Quiz ---------- */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function startQuiz(){
+  if(!teams.length || !questions.length) return;
+  teams.forEach(t => t.score = 0);
+  order = $("shuffleOpt").checked ? shuffle(questions.map((_,i)=>i)) : questions.map((_,i)=>i);
+  currentQ = 0; currentTeam = 0; scoredQ = -1;
+  if(mode === "phones"){ phoneHostStart(); return; }
+  show("quiz");
+  renderQuestion();
+}
+function currentQuestion(){ return questions[order[currentQ]]; }
+
+function birthdayTeamIdx(){ return teams.findIndex(t => !!t.birthday); }
+function isBirthdayQuestion(q){ return !!(q && q.birthday && birthdayTeamIdx() >= 0); }
+function resetBirthdaySolo(){
+  soloBdayStage = "none"; soloBdayAnswer = ""; soloBdayVotes = 0; soloBdayAwarded = false;
+  const panel = $("birthdayPanel"); if(panel) panel.classList.add("hidden");
+  const bb = $("birthdayBtn"); if(bb) bb.classList.add("hidden");
+}
+function refreshBirthdayPanelSolo(){
+  const q = currentQuestion(); if(!q) return;
+  const ti = birthdayTeamIdx(); const team = teams[ti] || {name:"Birthday team"};
+  $("birthdayPanel").classList.remove("hidden");
+  $("birthdayPanelTitle").textContent = "🎂 Birthday bonus question!";
+  const row = $("soloBirthdayRow"), voteBtn = $("soloVoteBtn");
+  const bb = $("birthdayBtn");
+  if(soloBdayStage === "answer"){
+    if(bb){ bb.classList.remove("hidden"); bb.textContent = "Skip birthday bonus"; }
+    $("birthdayAnswerText").textContent = team.name + " — say your answer out loud, host types it here:";
+    row.classList.remove("hidden"); voteBtn.classList.add("hidden");
+    $("birthdayVoteInfo").textContent = "Birthday team gets +" + q.bonusPoints + " points for every vote!";
+  }else if(soloBdayStage === "voting"){
+    if(bb){ bb.classList.remove("hidden"); bb.textContent = "End voting & award points"; }
+    $("birthdayAnswerText").textContent = "\u201C" + soloBdayAnswer + "\u201D — " + team.name;
+    row.classList.add("hidden"); voteBtn.classList.remove("hidden");
+    voteBtn.textContent = "Vote +1 (now: " + soloBdayVotes + ")";
+    $("birthdayVoteInfo").textContent = "Everyone: shout if you vote for it — host clicks +1 per fan. +" + q.bonusPoints + " per vote!";
+  }else{
+    if(bb) bb.classList.add("hidden");
+    $("birthdayAnswerText").textContent = "\u201C" + soloBdayAnswer + "\u201D — " + team.name;
+    row.classList.add("hidden"); voteBtn.classList.add("hidden");
+    $("birthdayVoteInfo").textContent = soloBdayAwarded ? "🎉 Bonus paid: +" + (soloBdayVotes * q.bonusPoints) + " to " + team.name + "!" : "Birthday bonus over — now answer the question!";
+  }
+  Array.from($("answersGrid").children).forEach(b => { if(soloBdayStage === "answer" || soloBdayStage === "voting") b.disabled = true; });
+}
+function submitSoloBirthday(){
+  if(soloBdayStage !== "answer") return;
+  const v = $("soloBirthdayInput").value.trim().slice(0, 140);
+  if(!v){ $("soloBirthdayInput").focus(); return; }
+  soloBdayAnswer = v; soloBdayStage = "voting";
+  refreshBirthdayPanelSolo();
+}
+function finishSoloBirthday(){
+  if(soloBdayStage !== "voting" && soloBdayStage !== "answer") return;
+  const q = currentQuestion();
+  if(soloBdayStage === "voting" && soloBdayVotes > 0 && !soloBdayAwarded){
+    const team = teams[birthdayTeamIdx()];
+    if(team){ team.score += soloBdayVotes * q.bonusPoints; soloBdayAwarded = true; confettiBurst(); }
+  }
+  soloBdayStage = "done";
+  refreshBirthdayPanelSolo();
+  Array.from($("answersGrid").children).forEach(b => { b.disabled = false; });
+  if(soloBdayAwarded){
+    const fb = $("feedback"); fb.className = "good";
+    fb.innerHTML = "🎂 Birthday bonus paid! <b class='fb-team'></b> +" + (soloBdayVotes * q.bonusPoints) + " points";
+    fb.querySelector(".fb-team").textContent = teams[birthdayTeamIdx()].name;
+  }
+  renderScoreboard();
+}
+function renderScoreboard(){
+  const bar = $("scoreboard");
+  bar.innerHTML = "";
+  teams.forEach((t,i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "score-pill" + (i===currentTeam ? " active" : "");
+    b.innerHTML = `${logoHTML(t.name, t.seed, 30)}<span class="pname"></span><span class="pts">${t.score}</span>`;
+    b.querySelector(".pname").textContent = t.name + (t.birthday ? " 🎂" : "");
+    b.title = answered ? "" : "This team answers now";
+    b.disabled = answered;
+    b.onclick = () => { currentTeam = i; renderScoreboard(); renderCurrentTeamBar(); };
+    bar.appendChild(b);
+  });
+}
+function renderCurrentTeamBar(){
+  const t = teams[currentTeam];
+  $("currentTeamBar").innerHTML = teams.length > 1
+    ? `Now playing: <b></b> · worth <b>${currentQuestion().points} pts</b>`
+    : `Worth <b>${currentQuestion().points} pts</b>`;
+  if(teams.length > 1) $("currentTeamBar").querySelector("b").textContent = t.name;
+}
+function layoutAnswers(n){
+  const grid = $("answersGrid");
+  let cols = n<=2 ? n : (n<=6 ? (innerWidth<760 ? 1 : (n<=4 ? 2 : 3)) : (innerWidth<760 ? 2 : 4));
+  const rows = Math.ceil(n/cols);
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+}
+function fitQuestion(){
+  const el = $("questionText"), box = $("questionBox");
+  if(!el.textContent) return;
+  const maxH = box.clientHeight - 8, maxW = box.clientWidth - 8;
+  let lo = 18, hi = 220;
+  el.style.fontSize = lo + "px";
+  if(el.getBoundingClientRect().height >= maxH && lo >= maxH) return;
+  for(let k=0;k<26;k++){
+    const mid = (lo+hi)/2;
+    el.style.fontSize = mid + "px";
+    if(el.scrollHeight <= maxH && el.scrollWidth <= maxW) lo = mid; else hi = mid;
+  }
+  el.style.fontSize = lo + "px";
+}
+function renderQuestion(){
+  answered = false;
+  resetBirthdaySolo();
+  const q = currentQuestion();
+  $("progressLabel").textContent = `Question ${currentQ+1} / ${order.length}`;
+  $("progressFill").style.width = ((currentQ)/order.length*100) + "%";
+  $("categoryChip").textContent = q.category || "";
+  const qt = $("questionText");
+  qt.textContent = q.question;
+  qt.classList.remove("enter"); void qt.offsetWidth; qt.classList.add("enter");
+  qt.style.fontSize = "60px";
+
+  const grid = $("answersGrid");
+  grid.innerHTML = "";
+  q.answers.forEach((a, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "answer-btn";
+    b.innerHTML = `<span class="letter">${String.fromCharCode(65+i)}</span><span class="atext"></span><span class="mark"></span>`;
+    b.querySelector(".atext").textContent = a;
+    b.onclick = () => { if(mode === "solo") answer(i); };
+    grid.appendChild(b);
+  });
+  layoutAnswers(q.answers.length);
+  $("feedback").textContent = "";
+  $("feedback").className = "";
+  $("nextBtn").classList.add("hidden");
+  $("revealBtn").classList.add("hidden");
+  if(mode === "phones"){
+    $("revealBtn").classList.remove("hidden");
+    $("feedback").textContent = "📱 First phone buzz wins — the answers stay on the big screen!";
+    hideBuzzBanner();
+    syncQuestionToServer();
+  }
+  if(mode === "solo" && isBirthdayQuestion(q)){ soloBdayStage = "answer"; refreshBirthdayPanelSolo(); }
+  renderScoreboard();
+  renderCurrentTeamBar();
+  requestAnimationFrame(fitQuestion);
+}
+function confettiBurst(){
+  const colors = ["#ffd23f","#ff5d8f","#22c55e","#38bdf8","#a78bfa","#ffffff"];
+  for(let i=0;i<45;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = (Math.random()*100) + "vw";
+    c.style.background = colors[i % colors.length];
+    document.body.appendChild(c);
+    const drift = (Math.random()-0.5)*220;
+    c.animate([
+      {transform:"translate(0,0) rotate(0deg)", opacity:1},
+      {transform:`translate(${drift}px, 105vh) rotate(${Math.random()*720-360}deg)`, opacity:.85}
+    ], {duration:1400+Math.random()*900, easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish = () => c.remove();
+  }
+}
+function answer(i){
+  if(mode !== "solo") return; // phone mode: answers happen on the phones
+  if(answered) return;
+  if(soloBdayStage === "answer" || soloBdayStage === "voting") return;
+  answered = true;
+  const q = currentQuestion();
+  const btns = [...$("answersGrid").children];
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    const mark = b.querySelector(".mark");
+    if(j === q.correct){ b.classList.add("correct"); mark.textContent = "✓"; }
+    else if(j === i){ b.classList.add("wrong"); mark.textContent = "✗"; }
+    else b.classList.add("dim");
+  });
+  const team = teams[currentTeam];
+  const fb = $("feedback");
+  if(i === q.correct){
+    team.score += q.points;
+    fb.className = "good";
+    fb.innerHTML = `🎉 Correct! <b class="fb-team"></b> +${q.points} points`;
+    fb.querySelector(".fb-team").textContent = team.name;
+    confettiBurst();
+  }else{
+    fb.className = "bad";
+    fb.innerHTML = `😬 Wrong! The correct answer is: <b class="fb-correct"></b>`;
+    fb.querySelector(".fb-correct").textContent = q.answers[q.correct];
+  }
+  if(q.explanation){
+    const s = document.createElement("span"); s.className = "expl"; s.textContent = q.explanation;
+    fb.appendChild(s);
+  }
+  $("progressFill").style.width = ((currentQ+1)/order.length*100) + "%";
+  $("nextBtn").textContent = currentQ === order.length-1 ? "See results 🏆" : "Next question →";
+  $("nextBtn").classList.remove("hidden");
+  renderScoreboard();
+  $("nextBtn").focus({preventScroll:true});
+}
+function nextQuestion(){
+  if(mode === "phones"){
+    if(currentQ < order.length-1){ currentQ++; renderQuestion(); }
+    else showFinal();
+    return;
+  }
+  if(currentQ < order.length-1){
+    currentQ++;
+    if($("rotateOpt").checked && teams.length > 1) currentTeam = (currentTeam+1) % teams.length;
+    renderQuestion();
+  }else{
+    showFinal();
+  }
+}
+function showFinal(){
+  if(mode === "phones" && netState){
+    netState.phase = "finished";
+    netState.finalRanks = teams.map(t => ({name:t.name, seed:t.seed, score:t.score, birthday:!!t.birthday}));
+    broadcastNetState();
+  }
+  show("final");
+  const sorted = teams.map((t,i)=>({t,i})).sort((a,b)=>b.t.score-a.t.score);
+  const top = sorted[0].t.score;
+  const winners = sorted.filter(x => x.t.score === top).map(x => x.t.name);
+  $("winnerLine").innerHTML = winners.length > 1
+    ? `It's a tie between <b></b> — what a battle!`
+    : `<b></b> wins the crown! 👑`;
+  $("winnerLine").querySelector("b").textContent = winners.join(" & ");
+  const medals = ["🥇","🥈","🥉"];
+  const list = $("rankList");
+  list.innerHTML = "";
+  sorted.forEach((x, rank) => {
+    const row = document.createElement("div");
+    row.className = "rank-row" + (rank===0 ? " first" : "");
+    row.innerHTML = `<span class="place">${medals[rank] || (rank+1) + "."}</span>${logoHTML(x.t.name, x.t.seed, 40)}<span class="rname"></span><span class="rpts">${x.t.score}</span>`;
+    row.querySelector(".rname").textContent = x.t.name + (x.t.birthday ? " 🎂" : "");
+    list.appendChild(row);
+  });
+  confettiBurst();
+}
+
+$("soloBirthdaySubmit").addEventListener("click", submitSoloBirthday);
+$("soloBirthdayInput").addEventListener("keydown", e => { if(e.key === "Enter") submitSoloBirthday(); });
+$("soloVoteBtn").addEventListener("click", () => { if(soloBdayStage === "voting"){ soloBdayVotes++; refreshBirthdayPanelSolo(); } });
+$("birthdayBtn").addEventListener("click", onBirthdayBtn);
+$("hostLinkInput").addEventListener("input", e => { hostLinkOverride = e.target.value.trim(); joinUrlStr = joinQrText(); fillQrBoxes(); });
+$("startBtn").addEventListener("click", startQuiz);
+$("nextBtn").addEventListener("click", nextQuestion);
+function exitToSetup(){
+  stopCountdown(); stopBirthdayTimer(); resetBirthdaySolo();
+  if(mode === "phones" && netState){
+    Object.assign(netState, {phase:"lobby", buzzWinner:null, buzzList:[], winnerAnswer:null, revealAt:null, correctIndex:null, winnerCorrect:null, birthdayQuestion:false, birthdayTeamIdx:-1, birthdayTeamName:"", birthdayAnswer:null, birthdayVotes:[], birthdayBonus:0, birthdayBonusAwarded:false, voteEndsAt:null});
+    broadcastNetState();
+  }
+  show("setup"); renderTeams();
+}
+$("backBtn").addEventListener("click", exitToSetup);
+$("againBtn").addEventListener("click", startQuiz);
+$("finalBackBtn").addEventListener("click", exitToSetup);
+window.addEventListener("resize", () => {
+  if(!views.quiz.classList.contains("hidden")){
+    layoutAnswers(currentQuestion() ? currentQuestion().answers.length : 0);
+    fitQuestion();
+  }
+});
+document.addEventListener("keydown", e => {
+  if(views.quiz.classList.contains("hidden")) return;
+  if(!answered){
+    const n = /^\d$/.test(e.key) ? Number(e.key) : (e.key.toUpperCase() >= "A" && e.key.toUpperCase() <= "Z" ? e.key.toUpperCase().charCodeAt(0)-64 : 0);
+    if(n >= 1 && n <= currentQuestion().answers.length) answer(n-1);
+  }else if(e.key === "Enter"){ nextQuestion(); }
+});
+
+/* ---------- Phone-buzzer mode: networking (host + phone) ---------- */
+function escHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function noteServerTime(st){ if(st && st.serverNow) srvOffset = st.serverNow - Date.now(); }
+function timeLeftMs(st){ return (st && st.revealAt) ? Math.max(0, st.revealAt - (Date.now() + srvOffset)) : 0; }
+function stopCountdown(){ if(cdTimer){ clearInterval(cdTimer); cdTimer = null; } }
+
+
+
+function setPhoneStatus(msg, cls){
+  const el = $("phoneModeStatus");
+  el.textContent = msg;
+  el.className = "hint " + (cls || "");
+}
+function checkGameServer(){
+  serverOk = (typeof Peer !== "undefined");
+  if(mode === "phones"){
+    if(serverOk) setPhoneStatus("✅ Ready - no server to run. The host browser creates a room; phones connect directly over Wi-Fi (internet is used briefly for the PeerJS intro + loading its library).", "status-ok");
+    else setPhoneStatus("⚠️ PeerJS library not loaded (needs brief internet access). Open this page while online once, then it can create a room.", "status-warn");
+  }
+  updateStartBtn();
+}
+function setMode(m){
+  mode = m;
+  $("modeSoloBtn").classList.toggle("selected", m === "solo");
+  $("modePhoneBtn").classList.toggle("selected", m === "phones");
+  $("phoneModeStatus").classList.toggle("hidden", m !== "phones");
+  $("manualJoinBox").classList.toggle("hidden", m !== "phones");
+  $("manualJoinHint").classList.toggle("hidden", m !== "phones");
+  $("togglesBox").classList.toggle("disabled", m === "phones");
+  $("rotateOpt").disabled = (m === "phones");
+  if(m === "phones") checkGameServer();
+  updateStartBtn();
+}
+$("modeSoloBtn").addEventListener("click", () => setMode("solo"));
+$("modePhoneBtn").addEventListener("click", () => setMode("phones"));
+$("manualJoinBtn").addEventListener("click", () => {
+  const code = $("manualRoomCode").value.toUpperCase().replace(/[^A-Z2-9]/g, "").slice(0, 8);
+  if(code.length >= 4) initPhoneClient(code);
+  else $("manualRoomCode").focus();
+});
+$("manualRoomCode").addEventListener("keydown", e => { if(e.key === "Enter") $("manualJoinBtn").click(); });
+
+/* ----- host side ----- */
+function fillQrBoxes(){
+  joinUrlStr = joinQrText();
+  if(!joinUrlStr) return;
+  refreshHostLinkHint();
+  const svg = makeQrSvg(joinUrlStr, 264);
+  $("qrBox").innerHTML = svg;
+  $("qrBoxModal").innerHTML = svg;
+  $("joinUrlText").textContent = joinUrlStr;
+  $("joinUrlTextModal").textContent = joinUrlStr;
+  $("roomCodeText").textContent = roomCode;
+  $("roomCodeTextModal").textContent = roomCode;
+}
+function makeRoomCode(){
+  const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const arr = new Uint32Array(8);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, x => alphabet[x % alphabet.length]).join("");
+}
+function netPublicState(){
+  if(!netState) return null;
+  const st = JSON.parse(JSON.stringify(netState));
+  if(st.phase !== "revealed"){ st.correctIndex = null; st.winnerCorrect = null; }
+  st.serverNow = Date.now();
+  return st;
+}
+function broadcastNetState(){
+  if(!netState) return;
+  const st = netPublicState();
+  noteServerTime(st); lastState = st;
+  const msg = {type:"state", state:st};
+  for(const conn of hostConns.keys()){ if(conn.open){ try { conn.send(msg); } catch(e){} } }
+  onHostState(st);
+}
+function sendNetStateTo(conn){
+  if(netState && conn.open){ try { conn.send({type:"state", state:netPublicState()}); } catch(e){} }
+}
+function freshNetState(){
+  return {
+    code: roomCode,
+    teams: teams.map(t => ({name:t.name, seed:t.seed, birthday:!!t.birthday})),
+    players: [], phase: "lobby", questionIndex: -1, questionText: "", answers: [], points: 100,
+    buzzWinner: null, buzzList: [], winnerAnswer: null, revealAt: null,
+    correctIndex: null, winnerCorrect: null, finalRanks: [], createdAt: Date.now(), birthdayQuestion:false, birthdayTeamIdx:-1, birthdayTeamName:"", birthdayAnswer:null, birthdayVotes:[], birthdayBonus:0, birthdayBonusAwarded:false, voteEndsAt:null, pointsPerVote:25
+  };
+}
+function hostedBaseUrl(){
+  if(hostLinkOverride) return hostLinkOverride.split("#")[0].replace(/\/+$/, "");
+  if(location.protocol === "http:" || location.protocol === "https:") return (location.origin + location.pathname).replace(/\/+$/, "");
+  return "";
+}
+function joinQrText(){
+  if(!roomCode) return "";
+  const base = hostedBaseUrl();
+  if(base) return base + "#join/" + roomCode;
+  return roomCode;
+}
+function refreshHostLinkHint(){
+  const hint = $("hostLinkHint"), input = $("hostLinkInput");
+  if(!hint || !input) return;
+  if(document.activeElement !== input) input.value = hostedBaseUrl();
+  if(location.protocol !== "http:" && location.protocol !== "https:" && !hostLinkOverride){
+    hint.innerHTML = "This page was opened as a file, so no web address is known. Type the address where this quiz is <b>hosted</b> (e.g. <b>http://192.168.1.10:8000/index.html</b>) — the QR code will then contain exactly that link plus the room code. Without it, phones must open the file themselves and enter the code manually.";
+  }else if(/localhost|127\.0\.0\.1/.test(hostedBaseUrl()) && !/localhost|127\.0\.0\.1/.test(location.hostname || "")){
+    hint.innerHTML = "The QR code uses the hosted address above. Make sure it is the address phones can reach on this Wi-Fi (this computer's network IP, not localhost).";
+  }else if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname || "")){
+    hint.innerHTML = "⚠️ Phones cannot reach this computer via <b>localhost</b> — replace it with this computer's network address (e.g. <b>http://192.168.1.10:8000/index.html</b>). The QR code updates live as you type.";
+  }else{
+    hint.innerHTML = "The QR code encodes this hosted address plus the room code — one scan opens the quiz on the phone, ready to join.";
+  }
+}
+function setupHostConn(conn){
+  conn.on("open", () => sendNetStateTo(conn));
+  conn.on("data", data => handleHostMessage(conn, data || {}));
+  conn.on("close", () => {
+    const info = hostConns.get(conn);
+    hostConns.delete(conn);
+    if(info && info.clientId && netState){
+      netState.players = netState.players.filter(p => p.clientId !== info.clientId);
+      broadcastNetState();
+    }
+  });
+  conn.on("error", () => {});
+}
+function handleHostMessage(conn, data){
+  if(!netState || !data || typeof data !== "object") return;
+  if(data.type === "hello"){
+    const teamIdx = Number(data.teamIdx);
+    if(!Number.isInteger(teamIdx) || teamIdx < 0 || teamIdx >= netState.teams.length) return;
+    const clientId = String(data.clientId || "").slice(0, 64) || ("p" + Date.now());
+    const name = String(data.name || netState.teams[teamIdx].name).trim().slice(0, 24) || netState.teams[teamIdx].name;
+    let player = netState.players.find(p => p.clientId === clientId);
+    if(player){ player.name = name; player.teamIdx = teamIdx; }
+    else { player = {clientId, name, teamIdx, joinedAt: Date.now()}; netState.players.push(player); }
+    hostConns.set(conn, {clientId});
+    try { conn.send({type:"hello-ok", clientId, state:netPublicState()}); } catch(e){}
+    broadcastNetState();
+    return;
+  }
+  const info = hostConns.get(conn);
+  if(!info || !info.clientId) return;
+  const player = netState.players.find(p => p.clientId === info.clientId);
+  if(!player) return;
+  if(data.type === "request-state"){ sendNetStateTo(conn); return; }
+  if(data.type === "birthday-answer"){
+    const text = String(data.text || "").trim().slice(0, 140);
+    if(netState.phase === "birthday" && !netState.birthdayAnswer && player.teamIdx === netState.birthdayTeamIdx && text){
+      netState.birthdayAnswer = {text, playerName: player.name, clientId: player.clientId, teamIdx: player.teamIdx};
+      netState.phase = "birthday-voting";
+      netState.voteEndsAt = Date.now() + (netState.players.length > 1 ? 15000 : 3000);
+      broadcastNetState();
+    }
+    return;
+  }
+  if(data.type === "vote"){
+    const ba = netState.birthdayAnswer;
+    if(netState.phase === "birthday-voting" && ba && player.clientId !== ba.clientId && !netState.birthdayVotes.includes(player.clientId)){
+      netState.birthdayVotes.push(player.clientId);
+      broadcastNetState();
+      const eligible = netState.players.filter(p2 => p2.clientId !== ba.clientId).length;
+      if(eligible > 0 && netState.birthdayVotes.length >= eligible) endBirthdayVoting();
+    }
+    return;
+  }
+  if(data.type === "buzz"){
+    if(netState.phase === "question" && !netState.buzzWinner){
+      netState.buzzWinner = {clientId: player.clientId, playerName: player.name, teamIdx: player.teamIdx, at: Date.now()};
+      netState.buzzList.push(netState.buzzWinner);
+      netState.phase = "buzzed";
+      netState.revealAt = Date.now() + 5000;
+      broadcastNetState();
+    }
+    return;
+  }
+  if(data.type === "answer"){
+    const ai = Number(data.answerIdx);
+    const isWinner = netState.buzzWinner && netState.buzzWinner.clientId === player.clientId;
+    if(isWinner && netState.phase === "buzzed" && netState.winnerAnswer === null &&
+        Number.isInteger(ai) && ai >= 0 && ai < netState.answers.length &&
+        netState.revealAt && Date.now() <= netState.revealAt + 1000){
+      netState.winnerAnswer = ai;
+      broadcastNetState();
+    }
+  }
+}
+function stopBirthdayTimer(){ if(birthdayTimer){ clearInterval(birthdayTimer); birthdayTimer = null; } }
+function startBirthdayTimer(st){
+  stopBirthdayTimer();
+  birthdayTimer = setInterval(() => {
+    if(!netState || netState.phase !== "birthday-voting"){ stopBirthdayTimer(); return; }
+    refreshBirthdayPanelHost(netPublicState());
+    if(Date.now() >= (netState.voteEndsAt || Infinity)) endBirthdayVoting();
+  }, 200);
+}
+function endBirthdayVoting(){
+  if(!netState || netState.phase !== "birthday-voting") return;
+  stopBirthdayTimer();
+  const votes = netState.birthdayVotes.length;
+  netState.birthdayBonus = votes * (netState.pointsPerVote || 25);
+  if(netState.birthdayBonus > 0 && !netState.birthdayBonusAwarded){
+    netState.birthdayBonusAwarded = true;
+    const t = teams[netState.birthdayTeamIdx];
+    if(t) t.score += netState.birthdayBonus;
+  }
+  netState.phase = "question"; netState.voteEndsAt = null;
+  netState.buzzWinner = null; netState.winnerAnswer = null; netState.revealAt = null;
+  broadcastNetState();
+  if(netState.birthdayBonus > 0) confettiBurst();
+  renderScoreboard();
+}
+function skipBirthdayAnswer(){
+  if(!netState || netState.phase !== "birthday") return;
+  stopBirthdayTimer();
+  netState.phase = "question";
+  broadcastNetState();
+}
+function onBirthdayBtn(){
+  if(mode === "phones" && netState){
+    if(netState.phase === "birthday") skipBirthdayAnswer();
+    else if(netState.phase === "birthday-voting") endBirthdayVoting();
+  }else if(mode === "solo"){
+    finishSoloBirthday();
+  }
+}
+function refreshBirthdayPanelHost(st){
+  const panel = $("birthdayPanel"); if(!panel) return;
+  if(!st || !st.birthdayQuestion){ panel.classList.add("hidden"); return; }
+  panel.classList.remove("hidden");
+  $("soloBirthdayRow").classList.add("hidden"); $("soloVoteBtn").classList.add("hidden");
+  $("birthdayPanelTitle").textContent = "🎂 Birthday bonus — " + (st.birthdayTeamName || "");
+  const ans = $("birthdayAnswerText");
+  if(st.phase === "birthday" || !st.birthdayAnswer){
+    ans.textContent = "Waiting for the birthday team's answer...";
+    $("birthdayVoteInfo").textContent = "Every vote = +" + st.pointsPerVote + " points for " + st.birthdayTeamName + "!";
+    return;
+  }
+  ans.textContent = "\u201C" + st.birthdayAnswer.text + "\u201D — " + st.birthdayAnswer.playerName;
+  const votes = (st.birthdayVotes || []).length;
+  if(st.phase === "birthday-voting"){
+    const secs = Math.max(0, Math.ceil(((st.voteEndsAt || 0) - Date.now()) / 1000));
+    $("birthdayVoteInfo").textContent = "👍 " + votes + " vote(s) x +" + st.pointsPerVote + " = +" + (votes * st.pointsPerVote) + " pts - " + secs + "s left";
+  }else{
+    $("birthdayVoteInfo").textContent = st.birthdayBonus > 0 ? "🎉 Bonus paid: +" + st.birthdayBonus + " to " + st.birthdayTeamName + "!" : "Birthday bonus over — time to buzz!";
+  }
+}
+function phoneHostStart(){
+  if(typeof Peer === "undefined"){
+    checkGameServer();
+    alert("PeerJS library could not be loaded.\n\nBrief internet access is needed the first time you open this page in phone mode (no server to install or run).");
+    return;
+  }
+  if(!roomCode) roomCode = makeRoomCode();
+  const keepPlayers = netState ? netState.players : [];
+  netState = freshNetState();
+  netState.players = keepPlayers.filter(p => p.teamIdx < teams.length);
+  $("showQrBtn").classList.remove("hidden");
+  joinUrlStr = joinQrText();
+  fillQrBoxes();
+  show("lobby");
+  renderLobbyPlayers(netPublicState());
+  if(hostPeer){
+    try { hostPeer.reconnect(); } catch(e){}
+    broadcastNetState();
+    return;
+  }
+  const peerId = "punchlinequiz-" + roomCode.toLowerCase();
+  try { hostPeer = new Peer(peerId, {debug:0}); }
+  catch(e){ alert("Could not create a room: " + e.message); return; }
+  hostPeer.on("open", () => { joinUrlStr = joinQrText(); fillQrBoxes(); broadcastNetState(); });
+  hostPeer.on("connection", conn => { hostConns.set(conn, {}); setupHostConn(conn); });
+  hostPeer.on("disconnected", () => { setTimeout(() => { try { hostPeer.reconnect(); } catch(e){} }, 1000); });
+  hostPeer.on("error", e => {
+    console.error(e);
+    if(e && e.type === "unavailable-id"){
+      try { hostPeer.destroy(); } catch(_){}
+      hostPeer = null;
+      roomCode = makeRoomCode();
+      phoneHostStart();
+    }
+  });
+}
+function renderLobbyPlayers(st){
+  const list = $("playerList");
+  list.innerHTML = "";
+  const players = (st && st.players) || [];
+  if(!players.length){
+    const row = document.createElement("div"); row.className = "rank-row";
+    row.innerHTML = '<span class="rname" style="color:var(--muted)">Waiting for players to join… 📱</span>';
+    list.appendChild(row); return;
+  }
+  players.forEach(p => {
+    const team = (st.teams && st.teams[p.teamIdx]) || {name:"Team", seed:0};
+    const row = document.createElement("div"); row.className = "rank-row";
+    row.innerHTML = logoHTML(team.name, team.seed || 0, 40) + '<span class="rname"></span><span style="color:var(--accent)">#' + (players.indexOf(p)+1) + '</span>';
+    row.querySelector(".rname").textContent = p.name + " · " + team.name;
+    list.appendChild(row);
+  });
+}
+function syncQuestionToServer(){
+  if(mode !== "phones" || !netState) return;
+  const q = currentQuestion(); if(!q) return;
+  const bIdx = q.birthday ? birthdayTeamIdx() : -1;
+  Object.assign(netState, {
+    phase: bIdx >= 0 ? "birthday" : "question", questionIndex: currentQ, questionText: q.question,
+    answers: q.answers.slice(), points: q.points,
+    buzzWinner: null, buzzList: [], winnerAnswer: null, revealAt: null,
+    correctIndex: null, winnerCorrect: null,
+    birthdayQuestion: bIdx >= 0, birthdayTeamIdx: bIdx,
+    birthdayTeamName: bIdx >= 0 ? teams[bIdx].name : "",
+    birthdayAnswer: null, birthdayVotes: [], birthdayBonus: 0, birthdayBonusAwarded: false,
+    voteEndsAt: null, pointsPerVote: q.bonusPoints || 25
+  });
+  broadcastNetState();
+}
+function hideBuzzBanner(){
+  $("buzzBanner").classList.add("hidden");
+  $("buzzBanner").classList.remove("correct-state", "wrong-state");
+  $("countdownNum").textContent = "";
+}
+function showBuzzBanner(st){
+  const w = st.buzzWinner;
+  const team = w ? (teams[w.teamIdx] || {name:"Team", seed:0}) : null;
+  const banner = $("buzzBanner");
+  banner.classList.remove("hidden", "correct-state", "wrong-state");
+  $("buzzBannerLogo").innerHTML = team ? logoHTML(team.name, team.seed || 0, 44) : "";
+  $("buzzBannerText").textContent = w ? (w.playerName + " · " + team.name + " buzzed first! 🚨") : "";
+}
+function startHostCountdown(st){
+  stopCountdown();
+  const el = $("countdownNum");
+  const tick = () => {
+    const ms = timeLeftMs(st);
+    el.textContent = ms > 0 ? String(Math.min(5, Math.ceil(ms/1000))) : "0";
+    if(ms <= 0){ stopCountdown(); hostReveal(); }
+  };
+  tick();
+  cdTimer = setInterval(tick, 100);
+}
+function hostReveal(){
+  if(!netState) return;
+  if(netState.phase !== "question" && netState.phase !== "buzzed") return;
+  const ci = currentQuestion().correct;
+  netState.correctIndex = ci;
+  netState.winnerCorrect = (netState.buzzWinner && netState.winnerAnswer !== null) ? (netState.winnerAnswer === ci) : null;
+  netState.phase = "revealed";
+  broadcastNetState();
+}
+function onHostState(st){
+  if(!views.lobby.classList.contains("hidden")) renderLobbyPlayers(st);
+  if(views.quiz.classList.contains("hidden")) return;
+  if(st.phase === "birthday"){
+    hideBuzzBanner(); stopBirthdayTimer();
+    refreshBirthdayPanelHost(st);
+    $("birthdayBtn").classList.remove("hidden"); $("birthdayBtn").textContent = "Skip birthday answer";
+    $("revealBtn").classList.add("hidden");
+    $("feedback").className = ""; $("feedback").textContent = "🎂 The birthday team is adding their answer...";
+  }else if(st.phase === "birthday-voting"){
+    hideBuzzBanner();
+    refreshBirthdayPanelHost(st);
+    $("birthdayBtn").classList.remove("hidden"); $("birthdayBtn").textContent = "End voting & award points";
+    $("revealBtn").classList.add("hidden");
+    $("feedback").className = ""; $("feedback").textContent = "🗳 Vote for the birthday answer on your phones!";
+    startBirthdayTimer(st);
+  }else if(st.phase === "question"){
+    hideBuzzBanner(); stopBirthdayTimer();
+    $("birthdayBtn").classList.add("hidden");
+    if(st.birthdayBonus > 0) refreshBirthdayPanelHost(st); else $("birthdayPanel").classList.add("hidden");
+  }else if(st.phase === "buzzed" && st.buzzWinner){
+    const team = teams[st.buzzWinner.teamIdx] || {name:"Team"};
+    showBuzzBanner(st);
+    $("revealBtn").classList.add("hidden");
+    $("feedback").className = "";
+    $("feedback").textContent = "⏰ " + team.name + " has 5 seconds — answer on the phone!";
+    startHostCountdown(st);
+  }else if(st.phase === "revealed"){
+    onHostRevealed(st);
+  }else if(st.phase === "lobby" || st.phase === "finished"){
+    hideBuzzBanner();
+  }
+}
+function onHostRevealed(st){
+  stopCountdown(); stopBirthdayTimer();
+  $("birthdayBtn").classList.add("hidden");
+  const q = currentQuestion();
+  const btns = Array.from($("answersGrid").children);
+  btns.forEach((b, j) => {
+    b.disabled = true;
+    if(j === st.correctIndex){ b.classList.add("correct"); b.querySelector(".mark").textContent = "✓"; }
+    else b.classList.add("dim");
+  });
+  $("revealBtn").classList.add("hidden");
+  const banner = $("buzzBanner");
+  banner.classList.remove("hidden", "correct-state", "wrong-state");
+  const fb = $("feedback");
+  if(!st.buzzWinner){
+    $("buzzBannerLogo").innerHTML = "";
+    $("buzzBannerText").textContent = "👁 Answer revealed — nobody buzzed!";
+    $("countdownNum").textContent = "";
+    fb.className = "";
+    fb.innerHTML = "The correct answer is: <b class='fb-correct'></b>";
+    fb.querySelector(".fb-correct").textContent = (q.answers[st.correctIndex] || "");
+  }else{
+    const team = teams[st.buzzWinner.teamIdx] || {name:"Team", seed:0};
+    if(scoredQ !== currentQ){
+      scoredQ = currentQ;
+      if(st.winnerCorrect === true) team.score += q.points;
+      renderScoreboard();
+    }
+    $("buzzBannerLogo").innerHTML = logoHTML(team.name, team.seed || 0, 44);
+    if(st.winnerCorrect === true){
+      banner.classList.add("correct-state");
+      $("buzzBannerText").textContent = team.name + " got it right! 🎉";
+      $("countdownNum").textContent = "+" + q.points;
+      fb.className = "good";
+      fb.innerHTML = "🎉 Correct! <b class='fb-team'></b> +" + q.points + " points";
+      fb.querySelector(".fb-team").textContent = team.name;
+      confettiBurst();
+    }else{
+      banner.classList.add("wrong-state");
+      $("buzzBannerText").textContent = team.name + (st.winnerAnswer === null ? " ran out of time! ⏰" : " was wrong! 😢");
+      $("countdownNum").textContent = "✗";
+      fb.className = "bad";
+      fb.innerHTML = "😢 <b class='fb-team'></b>" + (st.winnerAnswer === null ? " didn't answer in time. " : " missed it. ") + "Correct answer: <b class='fb-correct'></b>";
+      fb.querySelector(".fb-team").textContent = team.name;
+      fb.querySelector(".fb-correct").textContent = (q.answers[st.correctIndex] || "");
+    }
+  }
+  if(q.explanation){
+    const s = document.createElement("span"); s.className = "expl"; s.textContent = q.explanation;
+    fb.appendChild(s);
+  }
+  $("progressFill").style.width = ((currentQ + 1) / order.length * 100) + "%";
+  $("nextBtn").textContent = currentQ === order.length - 1 ? "See results 🏆" : "Next question →";
+  $("nextBtn").classList.remove("hidden");
+}
+$("beginBtn").addEventListener("click", () => { show("quiz"); renderQuestion(); });
+$("lobbyBackBtn").addEventListener("click", exitToSetup);
+$("revealBtn").addEventListener("click", hostReveal);
+$("showQrBtn").addEventListener("click", () => { fillQrBoxes(); $("qrModal").classList.remove("hidden"); });
+$("closeQrBtn").addEventListener("click", () => $("qrModal").classList.add("hidden"));
+$("qrModal").addEventListener("click", e => { if(e.target === $("qrModal")) $("qrModal").classList.add("hidden"); });
+
+/* ----- phone side (the answering machine) ----- */
+let phoneRoom = null, phoneMe = null, phoneState = null;
+let phoneTeamSel = 0, phoneAnswersForQ = -1, phoneBuzzSentForQ = -1, phoneAnswerLockedForQ = -1, phoneSelectedAnswer = -1;
+let phoneBirthdayForQ = -1;
+function phoneJoinCodeFromHash(){
+  const m = location.hash.match(/^#join\/([A-Za-z2-9]{6,8})/i);
+  return m ? m[1].toUpperCase() : null;
+}
+function newClientId(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "p" + Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+function handlePhoneMessage(data){
+  if(!data || typeof data !== "object") return;
+  if(data.type === "state" && data.state){
+    noteServerTime(data.state); lastState = data.state; phoneState = data.state;
+    if(!phoneMe){
+      renderPhoneTeamChoices(data.state.teams || []);
+      $("phoneJoinBtn").disabled = false;
+      $("phoneJoinError").textContent = "Connected! Pick your team and join:";
+    }else{
+      onPhoneState(data.state);
+    }
+  }else if(data.type === "hello-ok"){
+    if(data.state){ noteServerTime(data.state); lastState = data.state; phoneState = data.state; }
+    if(phoneMe) onPhoneState(phoneState);
+  }
+}
+function connectPhonePeer(code){
+  return new Promise((resolve, reject) => {
+    if(typeof Peer === "undefined"){ reject(new Error("PeerJS not loaded")); return; }
+    try { if(phonePeer) phonePeer.destroy(); } catch(e){}
+    phoneConn = null;
+    phonePeer = new Peer({debug:0});
+    let settled = false;
+    const done = () => { if(!settled){ settled = true; resolve(); } };
+    const fail = (e) => { if(!settled){ settled = true; reject(e); } };
+    phonePeer.on("open", () => {
+      phoneConn = phonePeer.connect("punchlinequiz-" + code.toLowerCase(), {reliable:true});
+      phoneConn.on("open", () => {
+        try { phoneConn.send({type:"request-state"}); } catch(e){}
+        done();
+      });
+      phoneConn.on("data", handlePhoneMessage);
+      phoneConn.on("close", () => {});
+      phoneConn.on("error", () => {});
+      setTimeout(done, 2500);
+    });
+    phonePeer.on("disconnected", () => { setTimeout(() => { try { phonePeer.reconnect(); } catch(e){} }, 1000); });
+    phonePeer.on("error", e => {
+      console.error(e);
+      if(e && e.type === "peer-unavailable"){
+        $("phoneJoinError").textContent = "Room " + code + " not found - check the code and that the host screen is open.";
+        fail(e);
+      }
+    });
+  });
+}
+function sendHello(){
+  if(!phoneMe || !phoneConn || !phoneConn.open) return false;
+  try {
+    phoneConn.send({type:"hello", clientId:phoneMe.clientId, name:phoneMe.name, teamIdx:phoneMe.teamIdx});
+    return true;
+  } catch(e){ return false; }
+}
+async function initPhoneClient(code){
+  phoneRoom = code;
+  document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+  $("phoneView").classList.remove("hidden");
+  $("phoneJoin").classList.remove("hidden");
+  $("phoneMain").classList.add("hidden");
+  $("phoneRoomCode").textContent = code;
+  $("phoneJoinError").textContent = "Connecting to the host (brief internet used for pairing)...";
+  $("phoneJoinBtn").disabled = true;
+  $("phoneTeamList").innerHTML = "";
+  let stored = null;
+  try { stored = JSON.parse(localStorage.getItem("punchlinePhone") || "null"); } catch(e){}
+  if(stored && stored.room === code){
+    if(stored.name) $("phoneName").value = stored.name;
+    phoneTeamSel = stored.teamIdx || 0;
+  }
+  try{
+    await connectPhonePeer(code);
+    if(stored && stored.room === code && stored.clientId){
+      phoneMe = stored;
+      if(sendHello()) enterPhoneMain();
+    }
+  }catch(e){
+    $("phoneJoinError").textContent = "Could not reach room " + code + ". Check the code, the Wi-Fi, and that the host screen is open.";
+    $("phoneJoinBtn").disabled = false;
+  }
+}
+function renderPhoneTeamChoices(teamList){
+  const box = $("phoneTeamList");
+  box.innerHTML = "";
+  teamList.forEach((t, i) => {
+    const name = (typeof t === "string") ? t : t.name;
+    const seed = (typeof t === "string") ? 0 : (t.seed || 0);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "phone-team" + (i === phoneTeamSel ? " selected" : "");
+    b.innerHTML = logoHTML(name, seed, 56) + "<span></span>";
+    b.querySelector("span").textContent = name + (t.birthday ? " 🎂" : "");
+    b.onclick = () => {
+      phoneTeamSel = i;
+      box.querySelectorAll(".phone-team").forEach((el, j) => el.classList.toggle("selected", j === i));
+    };
+    box.appendChild(b);
+  });
+}
+$("phoneJoinBtn").addEventListener("click", () => {
+  if(!phoneRoom) return;
+  if(!phoneConn || !phoneConn.open){
+    $("phoneJoinError").textContent = "Not connected to the host yet - reconnecting, tap Join again in a moment...";
+    connectPhonePeer(phoneRoom).catch(()=>{});
+    return;
+  }
+  const team = (lastState && lastState.teams && lastState.teams[phoneTeamSel]) || {name:"Team"};
+  const name = $("phoneName").value.trim() || team.name;
+  if(!phoneMe) phoneMe = {room:phoneRoom, clientId:newClientId(), teamIdx:phoneTeamSel, name};
+  else { phoneMe.teamIdx = phoneTeamSel; phoneMe.name = name; }
+  try { localStorage.setItem("punchlinePhone", JSON.stringify(phoneMe)); } catch(e){}
+  if(sendHello()) enterPhoneMain();
+  else $("phoneJoinError").textContent = "Could not send to the host - tap Join again.";
+});
+function enterPhoneMain(){
+  $("phoneJoin").classList.add("hidden");
+  $("phoneMain").classList.remove("hidden");
+  if(phoneState) onPhoneState(phoneState);
+}
+$("phoneLeaveBtn").addEventListener("click", () => {
+  stopCountdown();
+  try { if(phoneConn && phoneConn.open) phoneConn.send({type:"bye"}); } catch(e){}
+  try { if(phoneConn) phoneConn.close(); } catch(e){}
+  try { if(phonePeer) phonePeer.destroy(); } catch(e){}
+  phoneConn = null; phonePeer = null;
+  phoneMe = null; phoneState = null;
+  try { localStorage.removeItem("punchlinePhone"); } catch(e){}
+  $("phoneMain").classList.add("hidden");
+  $("phoneJoin").classList.remove("hidden");
+  $("phoneJoinBtn").disabled = false;
+  $("phoneJoinError").textContent = "You left the game. Tap Join to reconnect.";
+  if(lastState) renderPhoneTeamChoices(lastState.teams || []);
+});
+function buzzPhone(){
+  if(!phoneMe || !phoneState || phoneState.phase !== "question") return;
+  const qi = phoneState.questionIndex;
+  if(phoneBuzzSentForQ === qi) return;
+  phoneBuzzSentForQ = qi;
+  const btn = $("buzzBtn");
+  btn.disabled = true; btn.innerHTML = "⏳";
+  try{
+    if(!phoneConn || !phoneConn.open) throw new Error("not connected");
+    phoneConn.send({type:"buzz", clientId:phoneMe.clientId});
+  }catch(e){
+    phoneBuzzSentForQ = -1;
+    if(phoneState) onPhoneState(phoneState);
+  }
+}
+$("buzzBtn").addEventListener("pointerdown", e => { e.preventDefault(); buzzPhone(); });
+function submitPhoneBirthday(){
+  if(!phoneMe || !phoneConn || !phoneConn.open || !phoneState) return;
+  const v = $("phoneBirthdayInput").value.trim().slice(0, 140);
+  if(!v){ $("phoneBirthdayInput").focus(); return; }
+  try { phoneConn.send({type:"birthday-answer", text:v}); } catch(e){ return; }
+  $("phoneBirthdaySubmit").disabled = true;
+  $("phoneStatus").textContent = "Sent! Waiting for the voting...";
+}
+$("phoneBirthdaySubmit").addEventListener("click", submitPhoneBirthday);
+$("phoneBirthdayInput").addEventListener("keydown", e => { if(e.key === "Enter") submitPhoneBirthday(); });
+$("phoneVoteBtn").addEventListener("click", () => {
+  if(!phoneMe || !phoneConn || !phoneConn.open || !phoneState || phoneState.phase !== "birthday-voting") return;
+  try { phoneConn.send({type:"vote"}); } catch(e){}
+});
+function renderPhoneAnswers(st){
+  const box = $("phoneAnswers");
+  box.innerHTML = "";
+  st.answers.forEach((a, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "phone-answer";
+    b.innerHTML = '<span class="letter">' + String.fromCharCode(65+i) + "</span><span class='patext'></span>";
+    b.querySelector(".patext").textContent = a;
+    const locked = (phoneAnswerLockedForQ === st.questionIndex);
+    if(locked && phoneSelectedAnswer === i) b.classList.add("selected");
+    if(locked) b.disabled = true;
+    b.onclick = () => pickPhoneAnswer(i);
+    box.appendChild(b);
+  });
+}
+function pickPhoneAnswer(i){
+  if(!phoneMe || !phoneState) return;
+  const qi = phoneState.questionIndex;
+  if(phoneAnswerLockedForQ === qi) return;
+  phoneAnswerLockedForQ = qi; phoneSelectedAnswer = i;
+  $("phoneAnswers").querySelectorAll(".phone-answer").forEach((el, j) => {
+    el.disabled = true;
+    el.classList.toggle("selected", j === i);
+  });
+  $("phoneStatus").textContent = "🔒 Locked in — waiting for the reveal…";
+  try{
+    if(phoneConn && phoneConn.open) phoneConn.send({type:"answer", clientId:phoneMe.clientId, answerIdx:i});
+  }catch(e){}
+}
+function startPhoneCountdown(st){
+  stopCountdown();
+  const el = $("phoneCountdown");
+  const tick = () => {
+    const ms = timeLeftMs(st);
+    el.textContent = ms > 0 ? String(Math.min(5, Math.ceil(ms/1000))) : "⏰";
+    if(ms <= 0) stopCountdown();
+  };
+  tick();
+  cdTimer = setInterval(tick, 100);
+}
+function teamOf(st, idx){
+  const t = st && st.teams && st.teams[idx];
+  return t ? (typeof t === "string" ? {name:t, seed:0} : t) : {name:"Team", seed:0};
+}
+function onPhoneState(st){
+  phoneState = st;
+  if(!phoneMe) return;
+  const myTeam = teamOf(st, phoneMe.teamIdx);
+  const badge = $("phoneTeamBadge");
+  const want = logoHTML(myTeam.name, myTeam.seed || 0, 46);
+  if(badge.__last !== want){ badge.innerHTML = want; badge.__last = want; }
+  $("phoneTeamName").textContent = myTeam.name;
+  $("phonePlayerName").textContent = phoneMe.name;
+  const status = $("phoneStatus"), result = $("phoneResult"), buzzWrap = $("phoneBuzzWrap"), answersEl = $("phoneAnswers");
+  result.innerHTML = "";
+  $("phoneBirthday").classList.add("hidden"); $("phoneVoteWrap").classList.add("hidden");
+  if(st.phase === "lobby"){
+    stopCountdown(); $("phoneCountdown").textContent = "";
+    buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
+    status.textContent = "⏳ Waiting for the host to start the quiz…";
+  }else if(st.phase === "question"){
+    stopCountdown(); $("phoneCountdown").textContent = "";
+    answersEl.classList.add("hidden");
+    buzzWrap.classList.remove("hidden");
+    const btn = $("buzzBtn");
+    if(phoneBuzzSentForQ === st.questionIndex){ btn.disabled = true; btn.innerHTML = "⏳"; }
+    else { btn.disabled = false; btn.innerHTML = "🚨<br>BUZZ!"; }
+    status.textContent = "❓ Question " + (st.questionIndex + 1) + " — eyes on the big screen!";
+  }else if(st.phase === "birthday"){
+    stopCountdown(); $("phoneCountdown").textContent = "";
+    buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
+    if(st.birthdayTeamIdx === phoneMe.teamIdx){
+      status.textContent = "🎂 Birthday bonus question! Add YOUR answer:";
+      $("phoneBirthday").classList.remove("hidden");
+      if(phoneBirthdayForQ !== st.questionIndex){ phoneBirthdayForQ = st.questionIndex; $("phoneBirthdayInput").value = ""; $("phoneBirthdaySubmit").disabled = false; }
+    }else{
+      status.textContent = "🎂 Waiting for " + (st.birthdayTeamName || "the birthday team") + " to add their answer...";
+    }
+  }else if(st.phase === "birthday-voting" && st.birthdayAnswer){
+    stopCountdown(); $("phoneCountdown").textContent = "";
+    buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
+    const mine = st.birthdayAnswer.clientId === phoneMe.clientId;
+    const voted = (st.birthdayVotes || []).includes(phoneMe.clientId);
+    status.textContent = mine ? "🎂 Your answer is up for voting! Fingers crossed!" : "🗳 Birthday answer — vote for it!";
+    $("phoneVoteWrap").classList.remove("hidden");
+    $("phoneVoteAnswer").textContent = "\u201C" + st.birthdayAnswer.text + "\u201D — " + st.birthdayAnswer.playerName;
+    const vb = $("phoneVoteBtn");
+    vb.disabled = mine || voted;
+    vb.textContent = mine ? "That's your answer!" : voted ? "👍 Voted!" : "👍 Vote for this answer";
+    $("phoneVoteCount").textContent = "👍 " + (st.birthdayVotes || []).length + " vote(s) so far - each vote = +" + st.pointsPerVote + " pts for " + (st.birthdayTeamName || "");
+  }else if(st.phase === "buzzed" && st.buzzWinner){
+    buzzWrap.classList.add("hidden");
+    const wTeam = teamOf(st, st.buzzWinner.teamIdx);
+    if(st.buzzWinner.clientId === phoneMe.clientId){
+      status.textContent = "⚡ YOU buzzed in first! Tap the right answer NOW:";
+      if(phoneAnswersForQ !== st.questionIndex){ phoneAnswersForQ = st.questionIndex; renderPhoneAnswers(st); }
+      answersEl.classList.remove("hidden");
+    }else{
+      answersEl.classList.add("hidden");
+      status.textContent = "🚨 " + st.buzzWinner.playerName + " (" + wTeam.name + ") buzzed in first!";
+    }
+    startPhoneCountdown(st);
+  }else if(st.phase === "revealed"){
+    stopCountdown(); $("phoneCountdown").textContent = "";
+    buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
+    const correctText = (st.correctIndex !== null && st.answers[st.correctIndex]) || "";
+    if(!st.buzzWinner){
+      status.textContent = "👁 No one buzzed this time.";
+      result.innerHTML = "Correct answer:<br><span style='color:var(--accent)'>" + escHtml(correctText) + "</span>";
+    }else if(st.buzzWinner.clientId === phoneMe.clientId){
+      if(st.winnerCorrect === true){
+        status.textContent = "🎉🎉🎉";
+        result.innerHTML = "Correct! <span class='pts'>+" + st.points + " points</span><br>" + escHtml(correctText);
+      }else{
+        status.textContent = "😢";
+        result.innerHTML = (st.winnerAnswer === null ? "Too slow — time ran out!<br>" : "Wrong!<br>") +
+          "Correct answer:<br><span style='color:var(--accent)'>" + escHtml(correctText) + "</span>";
+      }
+    }else{
+      const wTeam = teamOf(st, st.buzzWinner.teamIdx);
+      status.textContent = "🚨 " + st.buzzWinner.playerName + " (" + wTeam.name + ") buzzed first";
+      result.innerHTML = (st.winnerCorrect === true ? "…and got it right! 🎉" : (st.winnerAnswer === null ? "…but ran out of time. ⏰" : "…but was wrong. 😬")) +
+        "<br>Correct answer:<br><span style='color:var(--accent)'>" + escHtml(correctText) + "</span>";
+    }
+  if(st.birthdayBonus > 0) result.innerHTML += "<br>🎂 Birthday bonus: +" + st.birthdayBonus + " to " + escHtml(st.birthdayTeamName || "");
+  }else if(st.phase === "finished"){
+    stopCountdown(); $("phoneCountdown").textContent = "";
+    buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
+    status.textContent = "🏁 That's the game!";
+    if(st.finalRanks && st.finalRanks.length){
+      result.innerHTML = "<div class='phone-ranks'>" + st.finalRanks.map((r, i) =>
+        "<div>" + (i===0 ? "🥇" : i===1 ? "🥈" : i===2 ? "🥉" : (i+1) + ".") + " " + escHtml(r.name) + " — <b>" + r.score + "</b></div>").join("") + "</div>";
+    }else{
+      result.textContent = "Thanks for playing! 🎉";
+    }
+  }
+}
+
+/* ---------- Init ---------- */
+renderPreview();
+renderTeams();
+loadQuestions();
+checkGameServer();
+const joinCode = phoneJoinCodeFromHash();
+if(joinCode) initPhoneClient(joinCode);
+</script>
+</body>
+</html>
