@@ -67,17 +67,16 @@ No server installation and no Node.js are needed on any device. A static host (G
 - **Phone mode:** the birthday team's phones get a text field — they add their own answer. Everyone else's phones then show that answer with a 👍 vote button (15 seconds, host can end early on the big screen). The big screen shows the question/answer live with a running vote counter. Every vote pays `bonusPoints` to the birthday team, then the normal buzz round for that question starts.
 - **Solo mode:** the birthday child says the answer out loud, the host types it into the big-screen panel, and clicks **+1 vote** once per fan who votes for it, then **End voting & award points**.
 
+With `"birthdayBonus": true` the flow is different: the big screen shows a **waiting screen** first. Only the birthday team's phones see the question plus the 3 preset answers; they type a 4th answer. Only after they submit does everybody see the question with all 4 answers (A–C preset, D = birthday answer) — the birthday answer is the one to figure out, and every team that picks it pays `bonusPoints` to the birthday team (including the birthday team itself, on top of its question points).
+
 Questions without a marked birthday team simply play as normal.
 
 ## Phone-buzzer mode (same Wi-Fi, no server to install)
 
 1. On the host computer/tablet, create your teams, choose **Phone buzzers** as the game mode, and click **Create lobby & show QR**. Keep this tab open for the whole game — it is the game master.
 2. The QR code encodes the address this quiz is hosted on plus the room code (e.g. `http://192.168.1.10:8000/index.html#join/ABCD2345`) — the lobby shows that exact link in an editable **"Address this quiz is hosted on"** field, so you can correct it live (phones can't reach `localhost`; use this computer's network IP). One scan opens the quiz on the phone, ready to join. Players scan the QR code with their phone camera (same Wi-Fi) and tap **Join game** after entering a name and picking their team. The big screen lists who is connected; hit **Begin quiz** whenever you are ready — players can also join mid-game.
-3. Each round, the **question and all answers are shown big on the main screen** (live), and every phone shows a big BUZZ button. First buzz wins:
-   - the main screen announces the winner with their team logo and a big **5-second countdown**;
-   - the winning phone switches to the answer choices — tap one before the countdown ends (everyone else sees who buzzed);
-   - when time is up, the correct answer is revealed on the big screen (and on the phones), points go to the buzzing team if they were right, and the host clicks **Next question**.
-4. If nobody buzzes, the host can press **Reveal answer** to show the solution without points. The QR button during the quiz re-shows the join code. After the last question the final ranking appears on the big screen and on the phones.
+3. Each round, the **question and all answers are shown big on the main screen** (live). Every team must lock in **one answer per question** — any player/phone on that team can tap an answer, the first one from the team counts and locks it. The big screen shows a live **Teams answered** panel (✅ + player name, or ⏳ waiting) and the round only reveals automatically once every team with a connected phone has answered; the host can press **Reveal answer** at any time to reveal early. Every team that picked the correct answer scores the question points.
+4. The QR button during the quiz re-shows the join code. After the last question the final ranking appears on the big screen and on the phones.
 
 ### How the connection works (briefly)
 
