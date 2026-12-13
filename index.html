@@ -127,6 +127,65 @@
   #feedback.good{color:#4ade80} #feedback.bad{color:#f87171}
   #nextBtn{font-size:clamp(17px,2vw,22px); padding:16px 32px; white-space:nowrap}
 
+
+  /* ---------- Answer timer ---------- */
+  #answerTimer{align-self:center; font-weight:900; font-size:18px; letter-spacing:.04em; background:rgba(0,0,0,.4); border:2px solid var(--panel-border); color:var(--text); border-radius:999px; padding:6px 20px}
+  #answerTimer.urgent{color:#f87171; border-color:#f87171}
+  .timer-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  .timer-row label{display:flex; gap:8px; align-items:center; font-size:15px; cursor:pointer}
+  .timer-row input[type="number"]{width:92px; font-size:17px; font-weight:700; color:var(--text); background:rgba(0,0,0,.35); border:2px solid rgba(255,255,255,.2); border-radius:10px; padding:8px 10px; outline:none}
+  .timer-row input[type="number"]:focus{border-color:var(--accent)}
+  .timer-row input:disabled{opacity:.4}
+  #phoneCountdown.urgent{color:#f87171}
+  /* ---------- Question types: Punchline (black & white) / Quotes (serious) ---------- */
+  /* Punchline: stark black & white, sharp edges, loud uppercase */
+  #quizView.qtype-rap{background:#050505}
+  #quizView.qtype-rap #categoryChip{background:#fff;color:#000;border:2px solid #fff;border-radius:0;letter-spacing:.22em}
+  #quizView.qtype-rap #questionText{font-family:Impact,"Arial Black",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.01em;text-shadow:4px 4px 0 #3f3f46}
+  #quizView.qtype-rap .answer-btn{background:#0a0a0a;border:3px solid #fff;border-radius:0;color:#fff;box-shadow:6px 6px 0 rgba(255,255,255,.85);text-transform:uppercase}
+  #quizView.qtype-rap .answer-btn:hover:not(:disabled){background:#fff;color:#000;border-color:#fff}
+  #quizView.qtype-rap .answer-btn .letter{background:#fff;color:#000;border:2px solid #fff;border-radius:0}
+  #quizView.qtype-rap .answer-btn:hover:not(:disabled) .letter{background:#000;color:#fff}
+  #quizView.qtype-rap .answer-btn.correct{background:var(--correct-bg);border-color:var(--correct);color:#fff;box-shadow:0 0 0 3px rgba(34,197,94,.35),6px 6px 0 rgba(255,255,255,.85)}
+  #quizView.qtype-rap .answer-btn.correct .letter{background:var(--correct);color:#fff}
+  #quizView.qtype-rap .answer-btn.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:#fff;box-shadow:6px 6px 0 rgba(255,255,255,.85)}
+  #quizView.qtype-rap .answer-btn.wrong .letter{background:var(--wrong);color:#fff}
+  #quizView.qtype-rap #birthdayPanel{background:#0a0a0a;border:3px solid #fff;border-radius:0}
+  #quizView.qtype-rap #birthdayPanelTitle{color:#fff;text-transform:uppercase}
+  #quizView.qtype-rap #teamAnswersPanel{background:#0a0a0a;border:2px solid #fff;border-radius:0}
+  #quizView.qtype-rap .team-answer-chip{border-radius:0}
+  #phoneView.qtype-rap{background:#050505;color:#fff}
+  #phoneView.qtype-rap #phoneStatus{text-transform:uppercase;letter-spacing:.04em}
+  #phoneView.qtype-rap #phoneBirthdayQuestion{background:#0a0a0a;border:3px solid #fff;border-radius:0;color:#fff;text-transform:uppercase}
+  #phoneView.qtype-rap #phoneBirthdayAnswers .preset-answer{background:#0a0a0a;border:2px solid #fff;border-radius:0;color:#fff;text-transform:uppercase}
+  #phoneView.qtype-rap .phone-answer{background:#0a0a0a;border:3px solid #fff;border-radius:0;color:#fff;text-transform:uppercase;box-shadow:5px 5px 0 rgba(255,255,255,.85)}
+  #phoneView.qtype-rap .phone-answer .letter{background:#fff;color:#000;border:2px solid #fff;border-radius:0}
+  #phoneView.qtype-rap .phone-answer.selected{background:#fff;color:#000;opacity:1}
+  #phoneView.qtype-rap .phone-answer.selected .letter{background:#000;color:#fff}
+  #phoneView.qtype-rap #phoneVoteAnswer{background:#0a0a0a;border:3px solid #fff;border-radius:0;color:#fff}
+  /* Quotes: quiet, serious serif on deep slate */
+  #quizView.qtype-quotes{background:linear-gradient(180deg,#141a24,#0d1117)}
+  #quizView.qtype-quotes #categoryChip{background:transparent;border:1px solid #8a7d5a;color:#cbbd93;font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:.28em;border-radius:2px}
+  #quizView.qtype-quotes #questionText{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-style:italic;letter-spacing:0;text-shadow:none;color:#ece5d3}
+  #quizView.qtype-quotes .answer-btn{background:rgba(236,229,211,.96);border:1px solid #8a7d5a;border-radius:3px;color:#1c2431;box-shadow:none}
+  #quizView.qtype-quotes .answer-btn:hover:not(:disabled){background:#fff;border-color:#cbbd93;transform:none}
+  #quizView.qtype-quotes .answer-btn .letter{background:transparent;color:#6b5d3a;border:1px solid #8a7d5a;font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  #quizView.qtype-quotes .answer-btn .atext{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  #quizView.qtype-quotes .answer-btn.correct{color:#14532d}
+  #quizView.qtype-quotes .answer-btn.wrong{color:#7f1d1d}
+  #quizView.qtype-quotes #birthdayPanel{background:rgba(20,26,36,.92);border:1px solid #8a7d5a;border-radius:3px}
+  #quizView.qtype-quotes #birthdayPanelTitle{font-family:Georgia,"Times New Roman",serif;color:#cbbd93;font-weight:600}
+  #quizView.qtype-quotes #teamAnswersPanel{background:rgba(255,255,255,.04);border:1px solid rgba(138,125,90,.5);border-radius:3px}
+  #quizView.qtype-quotes .team-answer-chip{border-radius:3px}
+  #phoneView.qtype-quotes{background:linear-gradient(180deg,#141a24,#0d1117);color:#ece5d3}
+  #phoneView.qtype-quotes #phoneStatus{font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  #phoneView.qtype-quotes #phoneBirthdayQuestion{background:rgba(20,26,36,.92);border:1px solid #8a7d5a;border-radius:3px;color:#ece5d3;font-family:Georgia,"Times New Roman",serif;font-style:italic}
+  #phoneView.qtype-quotes #phoneBirthdayAnswers .preset-answer{background:rgba(236,229,211,.96);border:1px solid #8a7d5a;border-radius:3px;color:#1c2431;font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  #phoneView.qtype-quotes .phone-answer{background:rgba(236,229,211,.96);border:1px solid #8a7d5a;border-radius:3px;color:#1c2431;font-family:Georgia,"Times New Roman",serif;font-weight:600}
+  #phoneView.qtype-quotes .phone-answer .letter{background:transparent;color:#6b5d3a;border:1px solid #8a7d5a;font-family:Georgia,"Times New Roman",serif}
+  #phoneView.qtype-quotes .phone-answer.selected{background:#fff;border-color:#cbbd93;opacity:1}
+  #phoneView.qtype-quotes #phoneVoteAnswer{background:rgba(20,26,36,.92);border:1px solid #8a7d5a;border-radius:3px;color:#ece5d3;font-family:Georgia,"Times New Roman",serif}
+
   /* ---------- Final ---------- */
   .final-main{flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; align-items:center; padding:28px 24px; gap:20px}
   .final-main h2{margin:0; font-size:clamp(30px,5vw,54px); text-align:center}
@@ -268,8 +327,17 @@
         <label><input type="checkbox" id="shuffleOpt" checked><span>Shuffle questions<small>Random order instead of the order in questions.json</small></span></label>
         <label><input type="checkbox" id="rotateOpt" checked><span>Rotate turns<small>Each question is played by the next team in turn</small></span></label>
       </div>
+      <div class="source-box hidden" id="timerBox">
+        <span class="flabel">⏱ Answer timer (phone mode)</span>
+        <div class="timer-row">
+          <label><input type="checkbox" id="timerEnabledOpt" checked> Timer on</label>
+          <label>Seconds per question <input type="number" id="timerSecOpt" min="5" max="300" step="5" value="30"></label>
+        </div>
+        <div class="hint">Default 30s. When time runs out, the answer is revealed — teams that haven't answered get no points for that question. The timer starts when the question goes live for everyone (after a birthday answer, if any). Unticking disables it. You can also change this in the lobby.</div>
+      </div>
 
-      <div class="hint" style="margin-top:14px">🎂 <b>Birthday child:</b> mark one team with the cake button on its card. On questions with <code>"birthday": true</code> in the JSON, that team gives an extra answer — everyone else votes on it (in phone mode on their phones, on this screen by clicking +1 vote). Every vote pays bonus points to the birthday team. With <code>"birthdayBonus": true</code> the big screen first shows a waiting screen: only the birthday team's phones see the question + 3 preset answers, they type the 4th, and only then does everyone see the question with all 4 answers — the birthday answer is the one to figure out.</div>
+      <div class="hint" style="margin-top:14px">🎤 <b>Question types:</b> set <code>"category": "Punchline"</code> (or <code>"type": "punchline"</code>) for 3-answer questions in black &amp; white, or <code>"category": "Quotes"</code> (<code>"type": "quotes"</code>) for 4-answer questions with serious styling. Anything else keeps the default style. Birthday bonus works with every type (Punchline: 2 presets + the birthday answer = 3).</div>
+      <div class="hint" style="margin-top:14px">🎂 <b>Birthday child:</b> mark one team with the cake button on its card. On questions with <code>"birthday": true</code> in the JSON, that team gives an extra answer — everyone else votes on it (in phone mode on their phones, on this screen by clicking +1 vote). Every vote pays bonus points to the birthday team. With <code>"birthdayBonus": true</code> the big screen first shows a waiting screen: only the birthday team's phones see the question + the preset answers (2 for Punchline, 3 otherwise), they type the last one as an extra answer, and only then does everyone see the question with all answers — the authored correct answer stays correct, and every team that picks the birthday answer pays it bonus points.</div>
       <div class="source-box">
         <span class="flabel">Questions</span>
         <p id="sourceStatus">⏳ Loading questions.json …</p>
@@ -306,6 +374,7 @@
 
   <main class="quiz-main">
     <div id="categoryChip"></div>
+    <div id="answerTimer" class="hidden"></div>
     <div id="currentTeamBar"></div>
     <div id="teamAnswersPanel" class="hidden"><div id="teamAnswersTitle"></div><div id="teamAnswersList"></div></div>
     <div id="buzzBanner" class="hidden"><span id="buzzBannerLogo"></span><span class="bb-text" id="buzzBannerText"></span><span id="countdownNum"></span></div>
@@ -314,7 +383,7 @@
     <div id="birthdayPanel" class="hidden">
       <div id="birthdayPanelTitle"></div>
       <div id="birthdayAnswerText"></div>
-      <div id="soloBirthdayRow" class="hidden"><input id="soloBirthdayInput" type="text" maxlength="140" placeholder="Type the birthday child's answer..." autocomplete="off"><button class="btn" id="soloBirthdaySubmit" type="button">Submit answer</button></div>
+      <div id="soloBirthdayRow" class="hidden"><input id="soloBirthdayInput" type="password" maxlength="140" placeholder="Type the birthday child's answer (masked)..." autocomplete="off" aria-label="Birthday child's answer (masked)"><button class="btn" id="soloBirthdaySubmit" type="button">Submit answer</button></div>
       <div id="birthdayVoteInfo"></div>
       <button class="btn btn-ghost hidden" id="soloVoteBtn" type="button" style="margin-top:10px">+1 vote</button>
     </div>
@@ -352,6 +421,14 @@
     <div class="hint" id="hostLinkHint" style="max-width:640px"></div>
     <div class="room-code">ROOM <span id="roomCodeText"></span></div>
     <div class="rank-list" id="playerList"></div>
+    <div style="margin-top:18px; text-align:center">
+      <span class="flabel">⏱ Answer timer</span>
+      <div class="timer-row" style="justify-content:center">
+        <label><input type="checkbox" id="lobbyTimerEnabledOpt" checked> Timer on</label>
+        <label>Seconds per question <input type="number" id="lobbyTimerSecOpt" min="5" max="300" step="5" value="30"></label>
+      </div>
+      <div class="hint" style="max-width:560px; margin-left:auto; margin-right:auto">When time runs out the answer is revealed — teams that haven't answered get no points for that question. Unticking disables the timer.</div>
+    </div>
     <div class="final-btns">
       <button class="btn" id="beginBtn" type="button">Begin quiz ▶</button>
       <button class="btn btn-ghost" id="lobbyBackBtn" type="button">← Back to setup</button>
@@ -416,6 +493,8 @@ const FALLBACK_QUESTIONS = [
   {question:"What do bees produce?", answers:["Milk","Honey","Silk","Wax only"], correct:1},
   {question:"Which is the largest ocean on Earth?", answers:["Atlantic","Indian","Arctic","Pacific"], correct:3},
   {question:"What will the birthday child definitely still refuse to give up in 20 years?", answers:["That one hoodie","Filthy socks","Bedtime snacks","Their phone charger"], correct:0, birthday:true, bonusPoints:25, category:"Birthday"},
+  {question:"Which rapper goes by the nickname 'Hov'?", answers:["Jay-Z","Nas","Eminem"], correct:0, category:"Punchline"},
+  {question:"\u201CBe the change that you wish to see in the world\u201D — who is this quote attributed to?", answers:["Mahatma Gandhi","Nelson Mandela","Albert Einstein","Winston Churchill"], correct:0, category:"Quotes"},
 ];
 
 /* ---------- Auto logos ---------- */
@@ -582,6 +661,7 @@ let soloBdayStage = "none", soloBdayAnswer = "", soloBdayVotes = 0, soloBdayAwar
 let birthdayTimer = null;
 let hostLinkOverride = "";
 let mode = "solo";
+let answerTimerSec = 30;
 let roomCode = null, joinUrlStr = "", serverOk = false;
 let hostPeer = null, phonePeer = null, phoneConn = null;
 const hostConns = new Map();
@@ -593,6 +673,24 @@ const views = {setup:$("setupView"), quiz:$("quizView"), final:$("finalView"), l
 function show(which){ for(const k in views) views[k].classList.toggle("hidden", k!==which); }
 
 /* ---------- Questions loading ---------- */
+function questionTypeOf(raw){
+  if(!raw) return "standard";
+  if(typeof raw === "object") raw = raw.questionType ?? raw.type ?? raw.style ?? raw.theme ?? raw.kind ?? raw.category ?? raw.kategorie ?? "";
+  const s = String(raw).toLowerCase().trim();
+  if(/\brap\b|rapper|punchline|hip[\s-]?hop/.test(s)) return "rap";
+  if(/\bquotes?\b|quotation|zitat/.test(s)) return "quotes";
+  return "standard";
+}
+function applyQuestionType(type){
+  const t = questionTypeOf(type);
+  ["quizView", "phoneView"].forEach(id => {
+    const el = $(id); if(!el) return;
+    el.classList.remove("qtype-rap", "qtype-quotes", "qtype-standard");
+    el.classList.add("qtype-" + t);
+  });
+  return t;
+}
+function ordinalWord(n){ return n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th"; }
 function normalizeQuestions(data){
   const arr = Array.isArray(data) ? data : (data && Array.isArray(data.questions) ? data.questions : null);
   if(!arr) return [];
@@ -602,14 +700,20 @@ function normalizeQuestions(data){
     const text = q.question ?? q.text ?? q.frage;
     const rawAnswers = q.answers ?? q.options ?? q.choices ?? q.antworten;
     if(typeof text !== "string" || !text.trim() || !Array.isArray(rawAnswers) || rawAnswers.length < 2) continue;
-    const answers = rawAnswers.map(a => (a && typeof a === "object") ? String(a.text ?? a.value ?? "") : String(a));
+    const qType = questionTypeOf(q);
+    let answers = rawAnswers.map(a => (a && typeof a === "object") ? String(a.text ?? a.value ?? "") : String(a));
+    if(qType === "rap") answers = answers.slice(0, 3);
+    else if(qType === "quotes") answers = answers.slice(0, 4);
+    if(answers.length < 2) continue;
     let correct = q.correct ?? q.correctIndex ?? q.answerIndex ?? q.correctAnswer ?? q.answer;
     if(typeof correct === "string" && /^\d+$/.test(correct.trim())) correct = Number(correct.trim());
     if(typeof correct === "string"){ const i = answers.findIndex(a => a.trim().toLowerCase() === correct.trim().toLowerCase()); correct = i; }
     if(!Number.isInteger(correct) || correct < 0 || correct >= answers.length) continue;
     out.push({
       question:text.trim(), answers, correct,
-      category: (q.category ?? q.kategorie ?? ""),
+      category: String(q.category ?? q.kategorie ?? "").trim() || (qType === "rap" ? "🎤 Punchline" : qType === "quotes" ? "❝ Quotes" : ""),
+      questionType: qType,
+      type: qType,
       explanation: (q.explanation ?? q.expl ?? ""),
       points: Number.isFinite(+q.points) && +q.points > 0 ? +q.points : 100,
       birthdayBonus: [q.birthdayBonus, q.birthday_bonus, q.birthdaybonus].some(v => v === true || v === 1 || v === "true" || v === "yes"),
@@ -727,9 +831,13 @@ function birthdayTeamIdx(){ return teams.findIndex(t => !!t.birthday); }
 function isBirthdayQuestion(q){ return !!(q && q.birthday && birthdayTeamIdx() >= 0); }
 function bonusPresetAnswers(q){
   if(!q || !Array.isArray(q.answers)) return [];
-  if(q.answers.length > 3 && Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.answers.length) return q.answers.filter((_, i) => i !== q.correct);
-  return q.answers.slice(0, 3);
+  // The birthday answer is an extra option appended at the end — it never replaces an authored answer,
+  // and the authored correct answer stays correct (same index in the final list).
+  // So a birthday-bonus question should author one fewer answer than the playable total
+  // (e.g. 3 authored answers and the birthday team adds the 4th; Punchline: 2 authored, adds the 3rd).
+  return q.answers.slice();
 }
+function bonusTotalAnswers(q){ return bonusPresetAnswers(q).length + 1; }
 function bonusFinalAnswers(q, text){ return [...bonusPresetAnswers(q), String(text || "").trim()]; }
 function requiredTeamIdxs(st){
   const players = (st && st.players) || [];
@@ -776,7 +884,8 @@ function renderTeamAnswersHost(st){
     list.appendChild(chip);
   });
 }
-function showHostQuestionWithAnswers(text, answers){
+function showHostQuestionWithAnswers(text, answers, type){
+  if(type) applyQuestionType(type);
   $("questionBox").classList.remove("hidden");
   $("answersGrid").classList.remove("hidden");
   const qt = $("questionText");
@@ -812,6 +921,11 @@ function resetBirthdaySolo(){
 function refreshBirthdayPanelSolo(){
   const q = currentQuestion(); if(!q) return;
   const ti = birthdayTeamIdx(); const team = teams[ti] || {name:"Birthday team"};
+  if(q.birthdayBonus && soloBdayStage === "done"){
+    $("birthdayPanel").classList.add("hidden");
+    const bb0 = $("birthdayBtn"); if(bb0) bb0.classList.add("hidden");
+    return;
+  }
   $("birthdayPanel").classList.remove("hidden");
   $("birthdayPanelTitle").textContent = "🎂 Birthday bonus question!";
   const row = $("soloBirthdayRow"), voteBtn = $("soloVoteBtn");
@@ -821,8 +935,9 @@ function refreshBirthdayPanelSolo(){
     if(q.birthdayBonus){
       // Waiting screen: nobody sees the question/answers until the birthday answer is submitted.
       hideHostQuestionForBirthdayWaiting();
-      $("birthdayAnswerText").textContent = "⏳ Waiting for " + team.name + "… say the 4th answer out loud, host types it here:";
-      $("birthdayVoteInfo").textContent = "The question and all 4 answers appear only after the birthday answer is submitted. If the birthday answer is picked, the birthday team gets +" + q.bonusPoints + " bonus points.";
+      const totalAn = bonusTotalAnswers(q);
+      $("birthdayAnswerText").textContent = "⏳ Waiting for " + team.name + "… say the " + ordinalWord(totalAn) + " answer out loud, host types it here:";
+      $("birthdayVoteInfo").textContent = "The question and all " + totalAn + " answers appear only after the birthday answer is submitted. If the birthday answer is picked, the birthday team gets +" + q.bonusPoints + " bonus points.";
     }else{
       $("birthdayAnswerText").textContent = team.name + " — say your answer out loud, host types it here:";
       $("birthdayVoteInfo").textContent = "Birthday team gets +" + q.bonusPoints + " points for every vote!";
@@ -848,11 +963,11 @@ function submitSoloBirthday(){
   if(!v){ $("soloBirthdayInput").focus(); return; }
   const q = currentQuestion();
   if(q && q.birthdayBonus){
-    // Reveal the question with the birthday answer as a normal (4th) option — no separate voting phase.
+    // Reveal the question with the birthday answer as a normal (last) option — no separate voting phase.
     soloBdayAnswer = v;
     soloBonusAnswers = bonusFinalAnswers(q, v);
     soloBdayStage = "done";
-    showHostQuestionWithAnswers(q.question, soloBonusAnswers);
+    showHostQuestionWithAnswers(q.question, soloBonusAnswers, q.questionType || q.type);
     refreshBirthdayPanelSolo();
     const fb = $("feedback"); fb.className = ""; fb.textContent = "🎂 The birthday answer is in — pick the right one!";
     return;
@@ -865,7 +980,7 @@ function finishSoloBirthday(){
   const q = currentQuestion();
   if(q && q.birthdayBonus && soloBdayStage === "answer" && !soloBdayAnswer){
     soloBdayStage = "done"; soloBonusAnswers = [];
-    showHostQuestionWithAnswers(q.question, q.answers);
+    showHostQuestionWithAnswers(q.question, q.answers, q.questionType || q.type);
     $("birthdayPanel").classList.add("hidden");
     const bb = $("birthdayBtn"); if(bb) bb.classList.add("hidden");
     const fb = $("feedback"); fb.className = ""; fb.textContent = "🎂 Birthday answer skipped — pick the right one!";
@@ -910,6 +1025,7 @@ function renderCurrentTeamBar(){
 }
 function layoutAnswers(n){
   const grid = $("answersGrid");
+  if($("quizView").classList.contains("qtype-rap") && n === 3){ grid.style.gridTemplateColumns = "1fr"; grid.style.gridTemplateRows = "repeat(3, 1fr)"; return; }
   let cols = n<=2 ? n : (n<=6 ? (innerWidth<760 ? 1 : (n<=4 ? 2 : 3)) : (innerWidth<760 ? 2 : 4));
   const rows = Math.ceil(n/cols);
   grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
@@ -936,6 +1052,7 @@ function renderQuestion(){
   $("progressLabel").textContent = `Question ${currentQ+1} / ${order.length}`;
   $("progressFill").style.width = ((currentQ)/order.length*100) + "%";
   $("categoryChip").textContent = q.category || "";
+  applyQuestionType(q.questionType || q.type);
   const qt = $("questionText");
   qt.textContent = q.question;
   qt.classList.remove("enter"); void qt.offsetWidth; qt.classList.add("enter");
@@ -990,7 +1107,8 @@ function answer(i){
   const q = currentQuestion();
   const bonusLive = !!(q.birthdayBonus && soloBdayAnswer && Array.isArray(soloBonusAnswers) && soloBonusAnswers.length);
   const effAnswers = bonusLive ? soloBonusAnswers : q.answers;
-  const effCorrect = bonusLive ? soloBonusAnswers.length - 1 : q.correct;
+  const effCorrect = q.correct;
+  const bonusIdx = bonusLive ? effAnswers.length - 1 : -1;
   const btns = [...$("answersGrid").children];
   btns.forEach((b, j) => {
     b.disabled = true;
@@ -1006,15 +1124,15 @@ function answer(i){
     fb.className = "good";
     fb.innerHTML = `🎉 Correct! <b class="fb-team"></b> +${q.points} points`;
     fb.querySelector(".fb-team").textContent = team.name;
-    if(bonusLive && !soloBdayAwarded){
-      const bt = teams[birthdayTeamIdx()];
-      if(bt){ bt.score += q.bonusPoints; soloBdayAwarded = true; const bs = document.createElement("span"); bs.className = "expl"; bs.textContent = "🎂 Birthday team bonus: +" + q.bonusPoints + " points (" + bt.name + ")"; fb.appendChild(bs); }
-    }
     confettiBurst();
   }else{
     fb.className = "bad";
     fb.innerHTML = `😬 Wrong! The correct answer is: <b class="fb-correct"></b>`;
     fb.querySelector(".fb-correct").textContent = effAnswers[effCorrect] || "";
+    if(bonusLive && i === bonusIdx && !soloBdayAwarded){
+      const bt = teams[birthdayTeamIdx()];
+      if(bt){ bt.score += q.bonusPoints; soloBdayAwarded = true; const bs = document.createElement("span"); bs.className = "expl"; bs.textContent = "🎂 That was the birthday answer — birthday team bonus: +" + q.bonusPoints + " points (" + bt.name + ")"; fb.appendChild(bs); }
+    }
   }
   if(q.explanation){
     const s = document.createElement("span"); s.className = "expl"; s.textContent = q.explanation;
@@ -1072,12 +1190,14 @@ $("soloBirthdayInput").addEventListener("keydown", e => { if(e.key === "Enter") 
 $("soloVoteBtn").addEventListener("click", () => { if(soloBdayStage === "voting"){ soloBdayVotes++; refreshBirthdayPanelSolo(); } });
 $("birthdayBtn").addEventListener("click", onBirthdayBtn);
 $("hostLinkInput").addEventListener("input", e => { hostLinkOverride = e.target.value.trim(); joinUrlStr = joinQrText(); fillQrBoxes(); });
+["timerEnabledOpt", "timerSecOpt", "lobbyTimerEnabledOpt", "lobbyTimerSecOpt"].forEach(id => { const el = $(id); if(el) el.addEventListener("change", onTimerInput); });
+syncTimerInputs(answerTimerSec);
 $("startBtn").addEventListener("click", startQuiz);
 $("nextBtn").addEventListener("click", nextQuestion);
 function exitToSetup(){
   stopCountdown(); stopBirthdayTimer(); resetBirthdaySolo();
   if(mode === "phones" && netState){
-    Object.assign(netState, {phase:"lobby", buzzWinner:null, buzzList:[], winnerAnswer:null, revealAt:null, correctIndex:null, winnerCorrect:null, teamAnswers:{}, teamCorrect:{}, birthdayQuestion:false, birthdayTeamIdx:-1, birthdayTeamName:"", birthdayBonusMode:false, birthdayPresetAnswers:[], birthdayCorrectIndex:-1, birthdayAnswer:null, birthdayVotes:[], birthdayBonus:0, birthdayBonusAwarded:false, voteEndsAt:null});
+    Object.assign(netState, {phase:"lobby", buzzWinner:null, buzzList:[], winnerAnswer:null, revealAt:null, correctIndex:null, winnerCorrect:null, teamAnswers:{}, teamCorrect:{}, birthdayQuestion:false, birthdayTeamIdx:-1, birthdayTeamName:"", birthdayBonusMode:false, birthdayPresetAnswers:[], birthdayCorrectIndex:-1, birthdayBonusIndex:-1, birthdayAnswer:null, birthdayVotes:[], birthdayBonus:0, birthdayBonusAwarded:false, voteEndsAt:null});
     broadcastNetState();
   }
   show("setup"); renderTeams();
@@ -1105,6 +1225,52 @@ function escHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<"
 function noteServerTime(st){ if(st && st.serverNow) srvOffset = st.serverNow - Date.now(); }
 function timeLeftMs(st){ return (st && st.revealAt) ? Math.max(0, st.revealAt - (Date.now() + srvOffset)) : 0; }
 function stopCountdown(){ if(cdTimer){ clearInterval(cdTimer); cdTimer = null; } }
+function clampTimerSec(v){
+  if(v === "" || v === null || v === undefined) return 30;
+  const n = Number(v);
+  if(!Number.isFinite(n)) return 30;
+  return Math.min(300, Math.max(5, Math.round(n)));
+}
+function syncTimerInputs(sec){
+  const enabled = sec > 0;
+  ["timerEnabledOpt", "lobbyTimerEnabledOpt"].forEach(id => { const el = $(id); if(el) el.checked = enabled; });
+  ["timerSecOpt", "lobbyTimerSecOpt"].forEach(id => { const el = $(id); if(el){ el.value = enabled ? sec : 30; el.disabled = !enabled; } });
+}
+function applyTimerSetting(sec){
+  answerTimerSec = sec === 0 ? 0 : clampTimerSec(sec);
+  syncTimerInputs(answerTimerSec);
+  if(netState){ netState.answerTimerSec = answerTimerSec; broadcastNetState(); }
+  return answerTimerSec;
+}
+function onTimerInput(ev){
+  const lobby = ev.target.id.indexOf("lobby") === 0;
+  const en = $(lobby ? "lobbyTimerEnabledOpt" : "timerEnabledOpt");
+  const sec = $(lobby ? "lobbyTimerSecOpt" : "timerSecOpt");
+  applyTimerSetting(en && en.checked ? clampTimerSec(sec && sec.value) : 0);
+}
+function answerDeadline(){
+  const s = (netState && Number.isFinite(netState.answerTimerSec)) ? netState.answerTimerSec : answerTimerSec;
+  return s > 0 ? Date.now() + Math.round(s) * 1000 : null;
+}
+function hideAnswerTimer(){
+  const el = $("answerTimer");
+  if(el){ el.classList.add("hidden"); el.textContent = ""; el.classList.remove("urgent"); }
+}
+function startHostAnswerTimer(st){
+  stopCountdown();
+  const el = $("answerTimer");
+  if(!el || !st || !st.revealAt){ hideAnswerTimer(); return; }
+  const tick = () => {
+    if(!netState || (netState.phase !== "question" && netState.phase !== "buzzed")){ stopCountdown(); hideAnswerTimer(); return; }
+    const ms = timeLeftMs(st);
+    el.textContent = "⏱ " + Math.ceil(ms / 1000) + "s";
+    el.classList.remove("hidden");
+    el.classList.toggle("urgent", ms <= 5000);
+    if(ms <= 0){ stopCountdown(); hideAnswerTimer(); hostReveal(); }
+  };
+  tick();
+  if(netState && (netState.phase === "question" || netState.phase === "buzzed") && timeLeftMs(st) > 0) cdTimer = setInterval(tick, 200);
+}
 
 
 
@@ -1129,6 +1295,7 @@ function setMode(m){
   $("manualJoinBox").classList.toggle("hidden", m !== "phones");
   $("manualJoinHint").classList.toggle("hidden", m !== "phones");
   $("togglesBox").classList.toggle("disabled", m === "phones");
+  $("timerBox").classList.toggle("hidden", m !== "phones");
   $("rotateOpt").disabled = (m === "phones");
   if(m === "phones") checkGameServer();
   updateStartBtn();
@@ -1183,9 +1350,9 @@ function freshNetState(){
   return {
     code: roomCode,
     teams: teams.map(t => ({name:t.name, seed:t.seed, birthday:!!t.birthday})),
-    players: [], phase: "lobby", questionIndex: -1, questionText: "", answers: [], points: 100,
+    players: [], phase: "lobby", questionIndex: -1, questionText: "", answers: [], points: 100, questionType: "standard", category: "", answerTimerSec: answerTimerSec,
     buzzWinner: null, buzzList: [], winnerAnswer: null, revealAt: null,
-    correctIndex: null, winnerCorrect: null, teamAnswers:{}, teamCorrect:{}, finalRanks: [], createdAt: Date.now(), birthdayQuestion:false, birthdayTeamIdx:-1, birthdayTeamName:"", birthdayBonusMode:false, birthdayPresetAnswers:[], birthdayCorrectIndex:-1, birthdayAnswer:null, birthdayVotes:[], birthdayBonus:0, birthdayBonusAwarded:false, voteEndsAt:null, pointsPerVote:25
+    correctIndex: null, winnerCorrect: null, teamAnswers:{}, teamCorrect:{}, finalRanks: [], createdAt: Date.now(), birthdayQuestion:false, birthdayTeamIdx:-1, birthdayTeamName:"", birthdayBonusMode:false, birthdayPresetAnswers:[], birthdayCorrectIndex:-1, birthdayBonusIndex:-1, birthdayAnswer:null, birthdayVotes:[], birthdayBonus:0, birthdayBonusAwarded:false, voteEndsAt:null, pointsPerVote:25
   };
 }
 function hostedBaseUrl(){
@@ -1252,13 +1419,15 @@ function handleHostMessage(conn, data){
     if(netState.phase === "birthday" && !netState.birthdayAnswer && player.teamIdx === netState.birthdayTeamIdx && text){
       netState.birthdayAnswer = {text, playerName: player.name, clientId: player.clientId, teamIdx: player.teamIdx};
       if(netState.birthdayBonusMode){
-        // The birthday answer becomes option D and plays as a normal answer.
+        // The birthday answer becomes the last option and plays as a normal answer.
         // Only now does everybody see the question + all answers, and the buzz round starts.
         const finalAnswers = [...(netState.birthdayPresetAnswers || []), text];
         netState.answers = finalAnswers;
         netState.birthdayCorrectIndex = finalAnswers.length - 1;
+        netState.birthdayBonusIndex = finalAnswers.length - 1;
         netState.phase = "question";
         netState.voteEndsAt = null;
+        netState.revealAt = answerDeadline();
       }else{
         netState.phase = "birthday-voting";
         netState.voteEndsAt = Date.now() + (netState.players.length > 1 ? 15000 : 3000);
@@ -1321,7 +1490,7 @@ function endBirthdayVoting(){
     if(t) t.score += netState.birthdayBonus;
   }
   netState.phase = "question"; netState.voteEndsAt = null;
-  netState.buzzWinner = null; netState.winnerAnswer = null; netState.revealAt = null;
+  netState.buzzWinner = null; netState.winnerAnswer = null; netState.revealAt = answerDeadline();
   broadcastNetState();
   if(netState.birthdayBonus > 0) confettiBurst();
   renderScoreboard();
@@ -1330,12 +1499,14 @@ function skipBirthdayAnswer(){
   if(!netState || netState.phase !== "birthday") return;
   stopBirthdayTimer();
   if(netState.birthdayBonusMode && !netState.birthdayAnswer){
-    // Skipped before the 4th answer arrived — fall back to the question as authored.
+    // Skipped before the last answer arrived — fall back to the question as authored.
     const q = currentQuestion();
     if(q) netState.answers = q.answers.slice();
     netState.birthdayCorrectIndex = -1;
+    netState.birthdayBonusIndex = -1;
   }
   netState.phase = "question";
+  netState.revealAt = answerDeadline();
   broadcastNetState();
 }
 function onBirthdayBtn(){
@@ -1349,14 +1520,16 @@ function onBirthdayBtn(){
 function refreshBirthdayPanelHost(st){
   const panel = $("birthdayPanel"); if(!panel) return;
   if(!st || !st.birthdayQuestion){ panel.classList.add("hidden"); return; }
+  if(st.birthdayBonusMode && st.phase === "question"){ panel.classList.add("hidden"); return; }
   panel.classList.remove("hidden");
   $("soloBirthdayRow").classList.add("hidden"); $("soloVoteBtn").classList.add("hidden");
   $("birthdayPanelTitle").textContent = "🎂 Birthday bonus — " + (st.birthdayTeamName || "");
   const ans = $("birthdayAnswerText");
   if(st.phase === "birthday" || !st.birthdayAnswer){
     if(st.birthdayBonusMode && Array.isArray(st.birthdayPresetAnswers) && st.birthdayPresetAnswers.length){
-      ans.textContent = "Waiting for the birthday team to add the 4th answer…";
-      $("birthdayVoteInfo").textContent = "Only the birthday team can see the question right now — it appears here, with all 4 answers, as soon as they submit.";
+      const totalAn = st.birthdayPresetAnswers.length + 1;
+      ans.textContent = "Waiting for the birthday team to add the " + ordinalWord(totalAn) + " answer…";
+      $("birthdayVoteInfo").textContent = "Only the birthday team can see the question right now — it appears here, with all " + totalAn + " answers, as soon as they submit.";
     }else{
       ans.textContent = "Waiting for the birthday team's answer...";
       $("birthdayVoteInfo").textContent = "Every vote = +" + st.pointsPerVote + " points for " + st.birthdayTeamName + "!";
@@ -1431,8 +1604,8 @@ function syncQuestionToServer(){
   const isBBonus = !!q.birthdayBonus;
   const isBirthday = !!(q.birthday || isBBonus);
   const bIdx = isBirthday ? birthdayTeamIdx() : -1;
-  // For birthdayBonus questions the birthday team privately sees the question + the 3 preset answers and provides the 4th.
-  // The big screen / other phones only get the full question after that 4th answer is submitted.
+  // For birthdayBonus questions the birthday team privately sees the question + the preset answers and provides the last one.
+  // The big screen / other phones only get the full question after that last answer is submitted.
   let preset = [];
   if(isBBonus && bIdx >= 0){
     preset = bonusPresetAnswers(q);
@@ -1440,8 +1613,9 @@ function syncQuestionToServer(){
   const bonusWaiting = !!(isBBonus && bIdx >= 0);
   Object.assign(netState, {
     phase: bIdx >= 0 ? "birthday" : "question", questionIndex: currentQ, questionText: q.question,
+    questionType: q.questionType || questionTypeOf(q), category: q.category || "",
     answers: bonusWaiting ? preset.slice() : q.answers.slice(), points: q.points,
-    buzzWinner: null, buzzList: [], winnerAnswer: null, revealAt: null,
+    buzzWinner: null, buzzList: [], winnerAnswer: null, revealAt: bonusWaiting ? null : answerDeadline(),
     correctIndex: null, winnerCorrect: null,
     teamAnswers: {}, teamCorrect: {},
     birthdayQuestion: bIdx >= 0, birthdayTeamIdx: bIdx,
@@ -1449,6 +1623,7 @@ function syncQuestionToServer(){
     birthdayBonusMode: !!(isBBonus && bIdx >= 0),
     birthdayPresetAnswers: preset,
     birthdayCorrectIndex: -1,
+    birthdayBonusIndex: -1,
     birthdayAnswer: null, birthdayVotes: [], birthdayBonus: 0, birthdayBonusAwarded: false,
     voteEndsAt: null, pointsPerVote: q.bonusPoints || 25
   });
@@ -1481,11 +1656,12 @@ function startHostCountdown(st){
 function hostReveal(){
   if(!netState) return;
   if(netState.phase !== "question" && netState.phase !== "buzzed") return;
+  stopCountdown(); hideAnswerTimer();
+  // The authored correct answer stays correct — the birthday answer is just an extra option at the end.
   let ci = currentQuestion().correct;
-  if(netState.birthdayBonusMode && netState.birthdayAnswer){
-    // The birthday team's answer (option D) is the one to figure out.
-    ci = Number.isInteger(netState.birthdayCorrectIndex) ? netState.birthdayCorrectIndex : (netState.birthdayPresetAnswers || []).length;
-  }
+  const bonusIdx = (netState.birthdayBonusMode && netState.birthdayAnswer)
+    ? (Number.isInteger(netState.birthdayBonusIndex) ? netState.birthdayBonusIndex : (Number.isInteger(netState.birthdayCorrectIndex) ? netState.birthdayCorrectIndex : (netState.birthdayPresetAnswers || []).length))
+    : -1;
   netState.correctIndex = ci;
   // Every team that locked in the correct answer scores the question points.
   const q = currentQuestion();
@@ -1506,10 +1682,12 @@ function hostReveal(){
     netState.winnerAnswer = null;
     netState.winnerCorrect = null;
   }
-  if(netState.birthdayBonusMode && netState.birthdayAnswer && correctTeamIdxs.length && !netState.birthdayBonusAwarded){
-    // One bonus per team that picked the birthday answer (option D) — including the birthday team itself.
+  const bonusTeamIdxs = bonusIdx >= 0 ? Object.keys(byTeam).filter(k => byTeam[k].answerIdx === bonusIdx) : [];
+  if(netState.birthdayBonusMode && netState.birthdayAnswer && bonusTeamIdxs.length && !netState.birthdayBonusAwarded){
+    // One bonus per team that picked the birthday answer (the last option) — including the birthday team itself.
+    // Picking it does not score as correct; the authored answer remains the correct one.
     netState.birthdayBonusAwarded = true;
-    netState.birthdayBonus = correctTeamIdxs.length * (netState.pointsPerVote || 25);
+    netState.birthdayBonus = bonusTeamIdxs.length * (netState.pointsPerVote || 25);
     const bt = teams[netState.birthdayTeamIdx];
     if(bt) bt.score += netState.birthdayBonus;
   }
@@ -1518,8 +1696,9 @@ function hostReveal(){
   if(correctTeamIdxs.length) confettiBurst();
 }
 function onHostState(st){
-  if(!views.lobby.classList.contains("hidden")) renderLobbyPlayers(st);
   if(views.quiz.classList.contains("hidden")) return;
+  applyQuestionType(st.questionType || (currentQuestion() && currentQuestion().questionType));
+  if(st.phase !== "question" && st.phase !== "buzzed"){ stopCountdown(); hideAnswerTimer(); }
   if(st.phase === "birthday"){
     hideBuzzBanner(); stopBirthdayTimer();
     renderTeamAnswersHost(st);
@@ -1538,13 +1717,14 @@ function onHostState(st){
     startBirthdayTimer(st);
   }else if(st.phase === "question"){
     hideBuzzBanner(); stopBirthdayTimer();
+    if(st.revealAt) startHostAnswerTimer(st); else { stopCountdown(); hideAnswerTimer(); }
     $("birthdayBtn").classList.add("hidden");
     if(st.birthdayBonusMode){
       // Reveal (once) the question with all answers — in bonus mode the last one is the birthday team's answer.
       const key = st.questionIndex + "|" + (st.birthdayAnswer ? "final" : "orig") + "|" + (st.answers || []).join("\u0001");
       if(hostBonusShownKey !== key){
         hostBonusShownKey = key;
-        showHostQuestionWithAnswers(st.questionText || (currentQuestion() && currentQuestion().question), st.answers);
+        showHostQuestionWithAnswers(st.questionText || (currentQuestion() && currentQuestion().question), st.answers, st.questionType);
       }
       $("birthdayPanel").classList.add("hidden");
       $("revealBtn").classList.remove("hidden");
@@ -1561,6 +1741,7 @@ function onHostState(st){
     }
   }else if(st.phase === "buzzed" && st.buzzWinner){
     hideBuzzBanner(); stopBirthdayTimer();
+    if(st.revealAt) startHostAnswerTimer(st);
     $("birthdayBtn").classList.add("hidden");
     $("revealBtn").classList.remove("hidden");
     renderTeamAnswersHost(st);
@@ -1574,7 +1755,7 @@ function onHostState(st){
   }
 }
 function onHostRevealed(st){
-  stopCountdown(); stopBirthdayTimer();
+  stopCountdown(); stopBirthdayTimer(); hideAnswerTimer();
   $("birthdayBtn").classList.add("hidden");
   const q = currentQuestion();
   const btns = Array.from($("answersGrid").children);
@@ -1846,7 +2027,8 @@ function startPhoneCountdown(st){
   const el = $("phoneCountdown");
   const tick = () => {
     const ms = timeLeftMs(st);
-    el.textContent = ms > 0 ? String(Math.min(5, Math.ceil(ms/1000))) : "⏰";
+    el.textContent = ms > 0 ? String(Math.ceil(ms/1000)) : "⏰";
+    el.classList.toggle("urgent", ms > 0 && ms <= 5000);
     if(ms <= 0) stopCountdown();
   };
   tick();
@@ -1858,6 +2040,7 @@ function teamOf(st, idx){
 }
 function onPhoneState(st){
   phoneState = st;
+  applyQuestionType(st.questionType);
   if(!phoneMe) return;
   const myTeam = teamOf(st, phoneMe.teamIdx);
   const badge = $("phoneTeamBadge");
@@ -1871,9 +2054,9 @@ function onPhoneState(st){
   if(st.phase === "lobby"){
     stopCountdown(); $("phoneCountdown").textContent = "";
     buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
-    status.textContent = "⏳ Waiting for the host to start the quiz…";
+    status.textContent = "⏳ Waiting for the host to start the quiz…" + (st.answerTimerSec > 0 ? " ⏱ " + st.answerTimerSec + "s per question." : " ⏱ Timer off.");
     }else if(st.phase === "question" || st.phase === "buzzed"){
-    stopCountdown(); $("phoneCountdown").textContent = "";
+    if(st.revealAt) startPhoneCountdown(st); else { stopCountdown(); $("phoneCountdown").textContent = ""; $("phoneCountdown").classList.remove("urgent"); }
     buzzWrap.classList.add("hidden");
     const myAns = (st.teamAnswers && (st.teamAnswers[String(phoneMe.teamIdx)] || st.teamAnswers[phoneMe.teamIdx])) || null;
     const sig = st.questionIndex + "|" + (myAns ? myAns.answerIdx + "@" + myAns.clientId : "none") + "|" + (st.answers || []).length;
@@ -1890,7 +2073,7 @@ function onPhoneState(st){
     buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
     if(st.birthdayTeamIdx === phoneMe.teamIdx){
       const isBonusMode = !!st.birthdayBonusMode;
-      status.textContent = isBonusMode ? "\u{1F382} Birthday bonus! Here are the 3 answers \u2014 add the 4th:" : "\u{1F382} Birthday bonus question! Add YOUR answer:";
+      status.textContent = isBonusMode ? ("\u{1F382} Birthday bonus! Here are the " + (st.birthdayPresetAnswers || []).length + " answers \u2014 add the " + ordinalWord((st.birthdayPresetAnswers || []).length + 1) + ":") : "\u{1F382} Birthday bonus question! Add YOUR answer:";
       $("phoneBirthday").classList.remove("hidden");
       const presetBox = $("phoneBirthdayAnswers");
       const bonusQuestionEl = $("phoneBirthdayQuestion");
@@ -1903,7 +2086,7 @@ function onPhoneState(st){
           presetBox.innerHTML = "";
           const hint = document.createElement("div");
           hint.className = "preset-hint";
-          hint.textContent = "The 3 answers are:";
+          hint.textContent = "The " + st.birthdayPresetAnswers.length + " answers are:";
           presetBox.appendChild(hint);
           st.birthdayPresetAnswers.forEach((a, i) => {
             const d = document.createElement("div");
@@ -1913,10 +2096,10 @@ function onPhoneState(st){
           });
           const hint2 = document.createElement("div");
           hint2.className = "preset-hint";
-          hint2.textContent = "Now type YOUR 4th answer below:";
+          hint2.textContent = "Now type YOUR " + ordinalWord(st.birthdayPresetAnswers.length + 1) + " answer below:";
           presetBox.appendChild(hint2);
         }
-        $("phoneBirthdayInput").placeholder = "Type the 4th answer...";
+        $("phoneBirthdayInput").placeholder = "Type the " + ordinalWord(st.birthdayPresetAnswers.length + 1) + " answer...";
       }else{
         bonusQuestionEl.classList.add("hidden");
         bonusQuestionEl.textContent = "";
@@ -1953,7 +2136,7 @@ function onPhoneState(st){
     }
     startPhoneCountdown(st);
     }else if(st.phase === "revealed"){
-    stopCountdown(); $("phoneCountdown").textContent = "";
+    stopCountdown(); $("phoneCountdown").textContent = ""; $("phoneCountdown").classList.remove("urgent");
     buzzWrap.classList.add("hidden"); answersEl.classList.add("hidden");
     const correctText = (st.correctIndex !== null && st.answers[st.correctIndex]) || "";
     const myAns = (st.teamAnswers && (st.teamAnswers[String(phoneMe.teamIdx)] || st.teamAnswers[phoneMe.teamIdx])) || null;
@@ -1970,6 +2153,8 @@ function onPhoneState(st){
       result.innerHTML = "Wrong — your team picked <b>" + escHtml(st.answers[myAns.answerIdx] || "") + "</b>.<br>Correct answer:<br><span style='color:var(--accent)'>" + escHtml(correctText) + "</span>";
     }
     if(correctNames.length) result.innerHTML += "<br>Right: " + escHtml(correctNames.join(", "));
+    const bonusIdxPhone = (st.birthdayBonusMode && st.birthdayAnswer) ? (Number.isInteger(st.birthdayBonusIndex) ? st.birthdayBonusIndex : st.birthdayCorrectIndex) : -1;
+    if(myAns && bonusIdxPhone >= 0 && myAns.answerIdx === bonusIdxPhone) result.innerHTML += "<br>🎂 Your team picked the birthday answer!";
     if(st.birthdayBonus > 0) result.innerHTML += "<br>🎂 Birthday bonus: +" + st.birthdayBonus + " to " + escHtml(st.birthdayTeamName || "");
 }else if(st.phase === "finished"){
     stopCountdown(); $("phoneCountdown").textContent = "";

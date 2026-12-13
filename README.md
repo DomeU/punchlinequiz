@@ -47,6 +47,22 @@ No server installation and no Node.js are needed on any device. A static host (G
 - Any number of answers per question (2, 3, 4, ...) — the grid adapts.
 - `points` defaults to 100, `category`/`explanation` are optional.
 
+## Question types (categories) 🎤❝
+
+Set a question's type with `type` (or just use the matching `category`) — it only changes how many answers the question has and its styling:
+
+| Type | How to mark it | Answers | Styling |
+|---|---|---|---|
+| Default | anything else / nothing | as written in `answers` | the normal colourful look |
+| 🎤 Punchline | `"category": "Punchline"` or `"type": "punchline"` | **3** (extras are trimmed) | cool black & white, sharp corners, loud uppercase |
+| ❝ Quotes | `"category": "Quotes"` or `"type": "quotes"` | **4** (extras are trimmed) | serious serif look on deep slate |
+
+Birthday bonus works with every type: the birthday team privately sees all authored answers and adds one extra answer at the end. The authored correct answer stays correct — picking the birthday answer does not score as correct, it pays `bonusPoints` to the birthday team. To hit the usual totals, author one fewer answer than the playable total (e.g. a Punchline bonus question with 2 authored answers gets a 3rd from the birthday team; Quotes/default with 3 authored get a 4th). Only after they submit does everyone see the question with all answers. Just combine the flags, e.g. `"category": "Punchline", "birthdayBonus": true`.
+
+## Answer timer ⏱
+
+In phone mode each question has a countdown (default **30 seconds**), shown big on the phones and as a chip on the host screen. Set it on the setup screen or in the lobby before starting: change the seconds per question (5–300) or untick **Timer on** to disable it entirely — the setting syncs between both screens and is sent to the phones. The timer starts when the question goes live for everyone (for birthday-bonus questions, after the birthday answer arrives). When it runs out, the host automatically reveals the answer: teams that locked in score as usual, teams that didn't answer get no points for that question. If every team answers earlier, the round still reveals immediately.
+
 ## Birthday bonus questions 🎂
 
 1. On the setup screen, mark one team as the **birthday child** with the 🎂 button on its team card (only one team at a time; the scoreboard and final ranking show 🎂 next to it).
@@ -65,9 +81,9 @@ No server installation and no Node.js are needed on any device. A static host (G
 `bonusPoints` is the points **per vote** (default 25). Flow on a birthday question:
 
 - **Phone mode:** the birthday team's phones get a text field — they add their own answer. Everyone else's phones then show that answer with a 👍 vote button (15 seconds, host can end early on the big screen). The big screen shows the question/answer live with a running vote counter. Every vote pays `bonusPoints` to the birthday team, then the normal buzz round for that question starts.
-- **Solo mode:** the birthday child says the answer out loud, the host types it into the big-screen panel, and clicks **+1 vote** once per fan who votes for it, then **End voting & award points**.
+- **Solo mode:** the birthday child says the answer out loud, the host types it into the big-screen panel (the input is masked with dots, so the audience can't read it), and clicks **+1 vote** once per fan who votes for it, then **End voting & award points**.
 
-With `"birthdayBonus": true` the flow is different: the big screen shows a **waiting screen** first. Only the birthday team's phones see the question plus the 3 preset answers; they type a 4th answer. Only after they submit does everybody see the question with all 4 answers (A–C preset, D = birthday answer) — the birthday answer is the one to figure out, and every team that picks it pays `bonusPoints` to the birthday team (including the birthday team itself, on top of its question points).
+With `"birthdayBonus": true` the flow is different: the big screen shows a **waiting screen** first. Only the birthday team's phones see the question plus the preset answers (3 presets for Quotes/default, 2 for Punchline — see Question types above); they type one extra answer. Only after they submit does everybody see the question with all answers (the last one = birthday answer) — the authored correct answer stays correct and scores the question points as usual, while every team that picks the birthday answer pays `bonusPoints` to the birthday team (including the birthday team itself if it picks its own answer; that pick itself does not score).
 
 Questions without a marked birthday team simply play as normal.
 

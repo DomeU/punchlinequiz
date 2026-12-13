@@ -1,12 +1,13 @@
 ﻿{
     "questions": [
                       {
-                          "question":  "Which planet is known as the Red Planet?",
-                          "answers":  ["Venus", "Mars", "Jupiter", "Mercury"],
-                          "correct":  1,
-                          "category":  "Space",
+                          "question":  "Doch wenn ich rappe ist plötzlich die Kuh auf dem Dach",
+                          "answers":  ["Bushido", "Eko Fresh", "Moneyboy"],
+                          "correct":  0,
+                          "category":  "Punchline",
                           "points":  100,
-                          "explanation":  "Mars looks red because of the iron oxide — rust — on its surface."
+                          "birthdayBonus":  true,
+                          "explanation":  "Bushido in Sharpshooter: Manche Typen kommen schwul aus dem Knast - Doch wenn ich rappe ist plötzlich die Kuh auf dem Dach"
                       },
                       {
                           "question":  "How many sides does a hexagon have?",
@@ -91,20 +92,37 @@
                       },
                       {
                           "question":  "What will the birthday child definitely still refuse to give up in 20 years?",
-                          "answers":  ["That one hoodie", "Filthy socks", "Bedtime snacks", "Their phone charger"],
+                          "answers":  ["That one hoodie", "Filthy socks", "Bedtime snacks"],
                           "correct":  0,
                           "category":  "🎂 Birthday",
                           "points":  100,
                           "birthdayBonus":  true,
-                          "explanation":  "This question uses birthday bonus mode — participants pick 3 options and the birthday team provides the 4th answer."
+                          "explanation":  "Birthday bonus: the birthday team adds a 4th answer. The correct answer above stays correct — picking the birthday answer pays the birthday team a bonus instead."
                       },
                       {
                           "question":  "Which of these is the birthday child's most likely retirement plan?",
-                          "answers":  ["Hammock on a beach, phone off", "Famous quiz-show champion", "Professional couch tester", "Finally learning to juggle"],
+                          "answers":  ["Hammock on a beach, phone off", "Famous quiz-show champion", "Professional couch tester"],
                           "correct":  0,
                           "category":  "🎂 Birthday",
                           "points":  100,
                           "birthdayBonus":  true
+                      },
+                      {
+                          "question":  "\u201CBe the change that you wish to see in the world.\u201D — who is this quote attributed to?",
+                          "answers":  ["Mahatma Gandhi", "Nelson Mandela", "Albert Einstein", "Winston Churchill"],
+                          "correct":  0,
+                          "category":  "Quotes",
+                          "points":  100,
+                          "explanation":  "The saying is attributed to Mahatma Gandhi."
+                      },
+                      {
+                          "question":  "What will the birthday child definitely still rap about in their next freestyle?",
+                          "answers":  ["Their own legend status", "Haters (still hurt)"],
+                          "correct":  0,
+                          "category":  "Punchline",
+                          "points":  100,
+                          "birthdayBonus":  true,
+                          "explanation":  "Punchline birthday bonus: the birthday team sees 2 answers and adds the 3rd — teams picking it pay the birthday bonus."
                       }
                   ]
 }
