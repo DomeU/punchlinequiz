@@ -1,128 +1,122 @@
 ﻿{
     "questions": [
-                      {
-                          "question":  "Doch wenn ich rappe ist plötzlich die Kuh auf dem Dach",
-                          "answers":  ["Bushido", "Eko Fresh", "Moneyboy"],
-                          "correct":  0,
-                          "category":  "Punchline",
-                          "points":  100,
-                          "birthdayBonus":  true,
-                          "explanation":  "Bushido in Sharpshooter: Manche Typen kommen schwul aus dem Knast - Doch wenn ich rappe ist plötzlich die Kuh auf dem Dach"
-                      },
-                      {
-                          "question":  "How many sides does a hexagon have?",
-                          "answers":  ["Five", "Six", "Seven", "Eight"],
-                          "correct":  1,
-                          "category":  "Math",
-                          "points":  100
-                      },
-                      {
-                          "question":  "What is the capital of Japan?",
-                          "answers":  ["Seoul", "Beijing", "Tokyo", "Bangkok"],
-                          "correct":  2,
-                          "category":  "Geography",
-                          "points":  100
-                      },
-                      {
-                          "question":  "Which is the largest ocean on Earth?",
-                          "answers":  ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
-                          "correct":  3,
-                          "category":  "Geography",
-                          "points":  200,
-                          "explanation":  "The Pacific covers about a third of Earth's surface."
-                      },
-                      {
-                          "question":  "What do bees produce?",
-                          "answers":  ["Milk", "Honey", "Silk", "Paper"],
-                          "correct":  1,
-                          "category":  "Nature",
-                          "points":  100
-                      },
-                      {
-                          "question":  "Which gas do plants absorb from the atmosphere for photosynthesis?",
-                          "answers":  ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"],
-                          "correct":  2,
-                          "category":  "Nature",
-                          "points":  200
-                      },
-                      {
-                          "question":  "In which year did the first human land on the Moon?",
-                          "answers":  ["1959", "1969", "1979", "1989"],
-                          "correct":  1,
-                          "category":  "History",
-                          "points":  200,
-                          "explanation":  "Apollo 11 landed on 20 July 1969."
-                      },
-                      {
-                          "question":  "How many minutes are in three hours?",
-                          "answers":  ["120", "150", "180", "210"],
-                          "correct":  2,
-                          "category":  "Math",
-                          "points":  100
-                      },
-                      {
-                          "question":  "Which animal is the largest land mammal?",
-                          "answers":  ["African elephant", "Giraffe", "Hippo", "Polar bear"],
-                          "correct":  0,
-                          "category":  "Nature",
-                          "points":  200
-                      },
-                      {
-                          "question":  "What is the chemical symbol for gold?",
-                          "answers":  ["Gd", "Au", "Ag", "Go"],
-                          "correct":  1,
-                          "category":  "Science",
-                          "points":  300,
-                          "explanation":  "Au comes from the Latin word aurum."
-                      },
-                      {
-                          "question":  "Which country is home to the kangaroo?",
-                          "answers":  ["New Zealand", "South Africa", "Australia", "Brazil"],
-                          "correct":  2,
-                          "category":  "Geography",
-                          "points":  100
-                      },
-                      {
-                          "question":  "Which is faster: a cheetah running at full speed or a peregrine falcon diving?",
-                          "answers":  ["The cheetah", "The peregrine falcon", "They are exactly tied", "Neither — a horse is faster"],
-                          "correct":  1,
-                          "category":  "Animals",
-                          "points":  300,
-                          "explanation":  "A diving peregrine falcon reaches over 320 km/h, far beyond the cheetah's ~100 km/h."
-                      },
-                      {
-                          "question":  "What will the birthday child definitely still refuse to give up in 20 years?",
-                          "answers":  ["That one hoodie", "Filthy socks", "Bedtime snacks"],
-                          "correct":  0,
-                          "category":  "🎂 Birthday",
-                          "points":  100,
-                          "birthdayBonus":  true,
-                          "explanation":  "Birthday bonus: the birthday team adds a 4th answer. The correct answer above stays correct — picking the birthday answer pays the birthday team a bonus instead."
-                      },
-                      {
-                          "question":  "Which of these is the birthday child's most likely retirement plan?",
-                          "answers":  ["Hammock on a beach, phone off", "Famous quiz-show champion", "Professional couch tester"],
-                          "correct":  0,
-                          "category":  "🎂 Birthday",
-                          "points":  100,
-                          "birthdayBonus":  true
-                      },
-                      {
-                          "question":  "\u201CBe the change that you wish to see in the world.\u201D — who is this quote attributed to?",
-                          "answers":  ["Mahatma Gandhi", "Nelson Mandela", "Albert Einstein", "Winston Churchill"],
-                          "correct":  0,
-                          "category":  "Quotes",
-                          "points":  100,
-                          "explanation":  "The saying is attributed to Mahatma Gandhi."
-                      },
-                      {
-                          "question":  "What will the birthday child definitely still rap about in their next freestyle?",
-                          "answers":  ["Their own legend status", "Haters (still hurt)"],
-                          "correct":  0,
-                          "category":  "Punchline",
-                          "points":  100,
-                          "birthdayBonus":  true,
-                          "explanation":  "Punchline birthday bonus: the birthday team sees 2 answers and adds the 3rd — teams picking it pay the birthday bonus."
-                      }
-                  ]
+        {
+            "question": "Doch wenn ich rappe ist plötzlich die Kuh auf dem Dach",
+            "answers": [
+                "Bushido",
+                "Eko Fresh",
+                "Moneyboy"
+            ],
+            "correct": 0,
+            "category": "Punchline",
+            "points": 200,
+            "birthdayBonus": true,
+            "explanation": "Bushido in Sharpshooter: Manche Typen kommen schwul aus dem Knast - Doch wenn ich rappe ist plötzlich die Kuh auf dem Dach"
+        },
+        {
+            "question": "„You miss 100% of the shots you don't take.“",
+            "answers": [
+                "Michael Jordan",
+                "Wayne Gretzky",
+                "Kobe Bryant",
+                "Muhammad Ali"
+            ],
+            "correct": 1,
+            "category": "Zitat",
+            "points": 150
+        },
+        {
+            "question": "Ich komm im CLK, verteil Ohrfeigen / Weil ich von niemandem was halte wie der Torwart von Mainz",
+            "answers": [
+                "Fler",
+                "Farid Bang",
+                "Bonez Mc"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200
+        },
+        {
+            "question": "Stolz, deutscher zu bin",
+            "answers": [
+                "Kevin Großkreutz",
+                "Boris Becker",
+                "Pappaplatte"
+            ],
+            "correct": 0,
+            "category": "Zitat",
+            "points": 150,
+            "birthdayBonus": true
+        },
+        {
+            "question": "Buch mit Hasch-Geld bei Trivago Ferien. / Beim Schultertraining fällt die Rolex in deine Achsel, denn dein Arm ist ein Mikado-Stäbchen.",
+            "answers": [
+                "Lance Butters",
+                "Herzog",
+                "SSIO"
+            ],
+            "correct": 0,
+            "category": "Punchline",
+            "points": 200,
+            "birthdayBonus": true
+        },
+                {
+            "question": "Alle meine Lehrer meinten: „Geh und mach 'ne Malerlehre“ - Jetzt verdien' ich so viel Geld, als ob ich deren Zahnarzt wäre",
+            "answers": [
+                "Shindy",
+                "Eko Fresh",
+                "Bushido",
+                "Kool Savas"
+            ],
+            "correct": 0,
+            "category": "Punchline",
+            "points": 200
+        },
+        {
+            "question": "Mein neues Mixtape hat die Skreets jetzt on fire / So wie Doc Brown's DeLorean / Ich denk, dass ich Jordan bin / Flyer als wie Pegasus, flyer als wie Ikarus / Ich bin diese Keys am touchen wie Piano-Spieler Tasten",
+            "answers": [
+                "Kwam E",
+                "Moneyboy",
+                "Yinkalle"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200
+        },
+        {
+            "question": "Es gibt so viele Menschen, wovon erkenntlich viele / Fremden Menschen Liebe schenken, ohne an Profit zu denken",
+            "answers": [
+                "Jonny Rakete",
+                "Umse",
+                "Audio 88 & Yasin"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200
+        },
+        {
+            "question": "I forgot that you existed / And I thought that it would kill me, but it didn't / And it was so nice, so peaceful and quiet",
+            "answers": [
+                "Taylor Swift",
+                "Notorious B.I.G.",
+                "Jay-Z"
+            ],
+            "correct": 0,
+            "category": "Punchline",
+            "points": 200,
+            "birthdayBonus": true
+        },
+        {
+            "question": "Wie die Indianer, ich rauch Marihuana / Fliege wie ein Adler und heule mit den Schakal'n / Ich seh alles grasklar, mach mal nicht auf Drama / Is' zwar strafbar, aber Hakuna Matata",
+            "answers": [
+                "Genetikk",
+                "Marsimoto",
+                "Nino",
+                "Hanybal"
+            ],
+            "correct": 0,
+            "category": "Punchline",
+            "points": 200
+        }
+    ]
 }

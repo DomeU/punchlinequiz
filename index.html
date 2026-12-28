@@ -718,7 +718,7 @@ function normalizeQuestions(data){
       points: Number.isFinite(+q.points) && +q.points > 0 ? +q.points : 100,
       birthdayBonus: [q.birthdayBonus, q.birthday_bonus, q.birthdaybonus].some(v => v === true || v === 1 || v === "true" || v === "yes"),
       birthday: [q.birthday, q.birthdayQuestion, q.birthday_child, q.birthdayChild, q.isBirthday, q.birthdayBonus, q.birthday_bonus, q.birthdaybonus].some(v => v === true || v === 1 || v === "true" || v === "yes"),
-      bonusPoints: (() => { const b = +(q.bonusPoints ?? q.bonus ?? q.pointsPerVote ?? q.votePoints); return Number.isFinite(b) && b > 0 && b <= 1000 ? b : 25; })()
+      bonusPoints: (() => { const b = +(q.bonusPoints ?? q.bonus ?? q.pointsPerVote ?? q.votePoints); return Number.isFinite(b) && b > 0 && b <= 1000 ? b : 100; })()
     });
   }
   return out;
@@ -1625,7 +1625,7 @@ function syncQuestionToServer(){
     birthdayCorrectIndex: -1,
     birthdayBonusIndex: -1,
     birthdayAnswer: null, birthdayVotes: [], birthdayBonus: 0, birthdayBonusAwarded: false,
-    voteEndsAt: null, pointsPerVote: q.bonusPoints || 25
+    voteEndsAt: null, pointsPerVote: q.bonusPoints || 100
   });
   broadcastNetState();
 }
