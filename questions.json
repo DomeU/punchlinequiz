@@ -41,9 +41,9 @@
             "answers": [
                 "Kevin Großkreutz",
                 "Boris Becker",
-                "Pappaplatte"
+                "Pappaplatte"   
             ],
-            "correct": 0,
+            "correct": 1,
             "category": "Zitat",
             "points": 150,
             "birthdayBonus": true
@@ -60,7 +60,7 @@
             "points": 200,
             "birthdayBonus": true
         },
-                {
+        {
             "question": "Alle meine Lehrer meinten: „Geh und mach 'ne Malerlehre“ - Jetzt verdien' ich so viel Geld, als ob ich deren Zahnarzt wäre",
             "answers": [
                 "Shindy",
@@ -117,6 +117,361 @@
             "correct": 0,
             "category": "Punchline",
             "points": 200
+        },
+        {
+            "question": "Scheiß Papierkrieg, genug ist genug Alter / Wir buchen nen Flug Alter und suchen den Buchhalter",
+            "answers": [
+                "Dendemann",
+                "Samy Deluxe",
+                "Kool Savas",
+                "Curse"
+            ],
+            "correct": 0,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Dendemann - Papierkrieg"
+        },
+        {
+            "question": "Als ich Wind bekam von der freien Meinungsäußerung für Frauen / Tja da hab ich äußerst dumm geschaut",
+            "answers": [
+                "Kollegah",
+                "Bushido",
+                "Farid Bang",
+                "Fler"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Farid Bang - Gangsta Rap Kings"
+        },
+        {
+            "question": "Cabrio, check, Glas wird geext / Na klar gibt es Sex, weil ich parshippe jetzt / Knall' sie einfach in der Parklücke weg / Wichs' ihr in die Fresse und frag' sie, wie's schmeckt",
+            "answers": [
+                "Haftbefehl",
+                "GZUZ",
+                "Capital Bra",
+                "Ufo361"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "GZUZ - Mörder",
+            "birthdayBonus": true
+        },
+        {
+            "question": "Das ist kein Album, das ist Stoff, jeder will etwas kosten / Ich komm und ficke jetzt die Boxen so wie Crystal Meth den Osten",
+            "answers": [
+                "Raf Camora",
+                "Bushido",
+                "Chakuza",
+                "Vega"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Chakuza - Unter der Sonne Intro"
+        },
+        {
+            "question": "Dich grüßt täglich das Murmeltier, sagt dir ‚Guten Tag‘ / Selbst der ganz normale Wahnsinn ist wahnsinnig normal / Und jetzt hast du kurz mal nach draußen geschaut / Und dann kannst du deinen Augen nicht trauen",
+            "answers": [
+                "Casper",
+                "Cro",
+                "Fabian Römer",
+                "Prinz Pi"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Fabian Römer - Sonne schneit",
+            "birthdayBonus": true
+        },
+        {
+            "question": "Ey, zum Autohaus Benz / Verkäufer sagt mir, welches Auto's grad Trend / GLS, MLS, der Bra pumpt nur Jeeps / Gibst du Prozente, kriegst du Amphetamin",
+            "answers": [
+                "Haftbefehl",
+                "Celo & Abdi",
+                "Farid Bang",
+                "Xatar"
+            ],
+            "correct": 3,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Xatar - Zwei Rolys pro Arm"
+        },
+        {
+            "question": "Gecko-Knives, Butterflys / Ballert dein'n Schmodder-Scheiß / Weg mit Baba-Rhymes, bis du nach Mama heulst / Nach dei'm Vater schreist, komm, tret an zum Fight / Frag nicht nach'm Grund, ich bin einfach gereizt",
+            "answers": [
+                "Azad",
+                "Haftbefehl",
+                "Kool Savas",
+                "Fler"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Haftbefehl - Glänzen"
+        },
+        {
+            "question": "Keine Skrupel, der Bra ist Löwe / Guck ma', wie ich nur mit Wörtern meine Feinde töte / Der Staat will mich nicht oben seh'n wie Mindestlöhne / Aber deren Kinder sehen aus wie meine Söhne",
+            "answers": [
+                "Samra",
+                "Bushido",
+                "Capital Bra",
+                "Ufo361"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Capital Bra - Berlin lebt"
+        },
+        {
+            "question": "Ich trete nur nach unten wie ein Wasserballett / In meiner Kunstuni-Hood hat niemand krasser gerappt / Ob an Humboldt oder Technischer, egal wo ich rumsause / Promo? Ich promoviere summa cum laude",
+            "answers": [
+                "Casper",
+                "Marteria",
+                "Prinz Pi",
+                "Maeckes"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Prinz Pi - Der neue iGod"
+        },
+        {
+            "question": "All die Briefe mit Gefühlen für dich / Hast du mir rot korrigiert, mit 6- zurück / In die Klinik geschickt, trotz all der Pillen und elektrischen Schocks / Blieb mir der Duft deiner Wäsche im Kopf",
+            "answers": [
+                "Sido",
+                "Tarek (K.I.Z)",
+                "Casper",
+                "Alligatoah"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Tarek (K.I.Z) - Verrückt nach dir"
+        },
+        {
+            "question": "Ey du Fotze / Groupies blasen meinen Schwanz / Ich besitze keine Skrupel, keine Nasenscheidewand",
+            "answers": [
+                "Frauenarzt",
+                "Alligatoah",
+                "Money Boy",
+                "Finch"
+            ],
+            "correct": 3,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Finch - Sex und Gewalt (feat. MC Bomber)"
+        },
+        {
+            "question": "Bin sauer, geprägt von Trauer, will, dass ihr Bauern krepiert / Bin erst ruhig, wenn ihr Toys das Mikrofon zur Seite legt / Ist nicht mein Problem, dass euch Hampelmännern die Eier fehlen / Männer machen Rap und ihr seid schwule Hurensöhne",
+            "answers": [
+                "Olexesh",
+                "Plusmacher",
+                "Haftbefehl",
+                "Kontra K"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Plusmacher - Brusthaare"
+        },
+        {
+            "question": "Ein Mann, ein Wort, Underdog, gegen die Nation / Koffeintablette in den Kaffee, ich bin wieder stoned / Muss mich aufpeppen, sauf Action schon früh am Morgen / 86Kiloherz kommt ins Studio, ich recorde",
+            "answers": [
+                "MC Bomber",
+                "Alligatoah",
+                "Herzog",
+                "Karate Andi"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Herzog - Das hab ich mir erlaubt"
+        },
+        {
+            "question": "Wieder wird das Weihwasser knapp für die Bürger der Neinsager-Stadt / Jede Rede der Prediger lediglich ewig und eh zum Scheitern verdammt",
+            "answers": [
+                "Prinz Pi",
+                "Casper",
+                "Marteria",
+                "Cro"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Casper - Im Aschregen"
+        },
+        {
+            "question": "Stattdessen sitz ich hier den ganzen Tag / Trink zuviel Kaffee, den ich nicht vertrag / Studiere Papiere, die ich nicht kapiere / Und später sortiere ich sie in ein Fach",
+            "answers": [
+                "Dendemann",
+                "Jan Delay",
+                "Michi Beck (Die Fantastischen Vier)",
+                "Samy Deluxe"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Michi Beck (Die Fantastischen Vier) - Einfach sein"
+        },
+        {
+            "question": "Ich bin der, der die Regeln bricht / Und du wirst angehalten, weil du als Kanake in 'nem AMG Mercedes sitzt / Du bist für sie nur wie Dreck und sie schließen dich weg / Und dann wird mir gesagt, ich handel' nicht politisch korrekt",
+            "answers": [
+                "Fler",
+                "Bushido",
+                "Azad",
+                "Sido"
+            ],
+            "correct": 1,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Bushido - Alles verloren",
+            "birthdayBonus": true
+        },
+        {
+            "question": "Junge, was wollt ihr mehr? Ich und er rocken schwer / Die anderen Rapper fuckt das ab, habt ihr was? Dann kommt doch her",
+            "answers": [
+                "Samy Deluxe",
+                "Kool Savas",
+                "Afrob",
+                "D-Flame"
+            ],
+            "correct": 2,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Afrob - Reimemonster"
+        },
+        {
+            "question": "Wenn ich komm' ist es aus, sag Adios zu der Karriere / Keine Niederlage, mich bekriegen kostet deine Ehre / Und ich schreib' es in mein Fleisch: ‚Hip-Hop is my life‘ / Steh' mit fünfzig auf'm Splash, dreh' am Teller wie auf Teilen",
+            "answers": [
+                "Kollegah",
+                "Eko Fresh",
+                "Sido",
+                "Kool Savas"
+            ],
+            "correct": 3,
+            "category": "Punchline",
+            "points": 200,
+            "explanation": "Kool Savas - Und dann kam Essah"
+        },
+        {
+            "question": "Wer rastete im legendären Backspin-Interview mit der Frage aus: „Du F*tze, willst du sagen, Kollegah rappt wie Rakim?“",
+            "answers": [
+                "Manuellsen",
+                "Fler",
+                "Olli Banjo",
+                "Azad"
+            ],
+            "correct": 1,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Fler rastete im legendären Backspin-Interview aus."
+        },
+        {
+            "question": "Wer erzählte die legendäre Geschichte über die Begegnung mit Bushido und Arafat: „Lak, ich komm in dieses Café rein - das Café full!“?",
+            "answers": [
+                "Xatar",
+                "Kay One",
+                "Manuellsen",
+                "Ali Bumaye"
+            ],
+            "correct": 2,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Manuellsen erzählte die Geschichte über die Begegnung mit Bushido und Arafat."
+        },
+        {
+            "question": "Welcher Rapper wollte die Evolution mit dem Argument widerlegen, dass eine Million Fische an Land nicht plötzlich zu Leguanen würden?",
+            "answers": [
+                "Kollegah",
+                "Favorite",
+                "Massiv",
+                "Farid Bang"
+            ],
+            "correct": 0,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Kollegah brachte dieses Argument gegen die Evolution."
+        },
+        {
+            "question": "Wer sagte sinngemäß „Goethe war auch umstritten“ und bezeichnete Rapper als die neuen Poeten?",
+            "answers": [
+                "Jan Delay",
+                "Curse",
+                "Sido",
+                "Samy Deluxe"
+            ],
+            "correct": 2,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Sido verglich Rapper mit den Poeten der heutigen Zeit und verwies auf Goethe."
+        },
+        {
+            "question": "Welcher Rapper behauptete in einem legendären Joiz-Interview, Profisportler und akademisch gebildet zu sein?",
+            "answers": [
+                "Cro",
+                "Money Boy",
+                "Yung Hurn",
+                "MC Fitti"
+            ],
+            "correct": 1,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Money Boy behauptete im Joiz-Interview, Profisportler und akademisch gebildet zu sein.",
+            "birthdayBonus": true
+        },
+        {
+            "question": "Wer sagte im ZEIT-Interview: „Wir sind das künstlerische Ergebnis der Kehrseite vom Wohlstand in diesem System“?",
+            "answers": [
+                "Megaloh",
+                "Haftbefehl",
+                "Samy Deluxe",
+                "Xatar"
+            ],
+            "correct": 3,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Xatar sagte dies im ZEIT-Interview."
+        },
+        {
+            "question": "Welcher Rapper erklärte bereits 2003 in einem Interview, dass Statussymbole in seinem Leben wichtiger seien als Rap?",
+            "answers": [
+                "Peter Fox",
+                "Bushido",
+                "Azad",
+                "Sido"
+            ],
+            "correct": 1,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Bushido erklärte dies in einem Interview aus dem Jahr 2003."
+        },
+        {
+            "question": "Wer moderierte die legendäre Talkshow, in der Sido und Bushido gemeinsam mit Peter Maffay für Diskussionen sorgten?",
+            "answers": [
+                "Stefan Raab",
+                "Harald Schmidt",
+                "Markus Lanz",
+                "Frank Elstner"
+            ],
+            "correct": 2,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Markus Lanz moderierte die Talkshow mit Sido, Bushido und Peter Maffay."
+        },
+        {
+            "question": "Welcher Rapper sorgte beim Openair Frauenfeld 2018 mit einem ungewöhnlich nachdenklichen und verstörenden Interview für Aufmerksamkeit?",
+            "answers": [
+                "Rin",
+                "Haiyti",
+                "Trettmann",
+                "Yung Hurn"
+            ],
+            "correct": 3,
+            "category": "Trivia",
+            "points": 150,
+            "explanation": "Yung Hurn sorgte beim Openair Frauenfeld 2018 mit seinem Interview für Aufmerksamkeit."
         }
     ]
 }

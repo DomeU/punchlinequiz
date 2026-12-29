@@ -702,7 +702,7 @@ function normalizeQuestions(data){
     if(typeof text !== "string" || !text.trim() || !Array.isArray(rawAnswers) || rawAnswers.length < 2) continue;
     const qType = questionTypeOf(q);
     let answers = rawAnswers.map(a => (a && typeof a === "object") ? String(a.text ?? a.value ?? "") : String(a));
-    if(qType === "rap") answers = answers.slice(0, 3);
+    if(qType === "rap") answers = answers.slice(0, 4);
     else if(qType === "quotes") answers = answers.slice(0, 4);
     if(answers.length < 2) continue;
     let correct = q.correct ?? q.correctIndex ?? q.answerIndex ?? q.correctAnswer ?? q.answer;
